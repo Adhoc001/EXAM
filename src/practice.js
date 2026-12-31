@@ -1,16 +1,14 @@
 import * as store from "./lib/store.js";
 import { getQuestions, pickQuestions, shuffle } from "./lib/questions.js";
+import { runExam, stopExam } from "./exam-mode.js";
 
 export const DRILL_SIZE = 20;
 const LETTERS = "ABCDEF";
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-let timer = null;
-
 /** Called on every route change so a running timer or key handler never leaks. */
 export function stopPractice() {
-  clearInterval(timer);
-  timer = null;
+  stopExam();
   document.onkeydown = null;
 }
 
@@ -59,16 +57,10 @@ export async function startPractice(root, exam, params) {
     index: 0,
     wanted,
     startedAt: Date.now(),
-    deadline: null,
     done: false,
   };
 
-  if (mode === "mock") {
-    // Keep the real exam's pace if the bank has fewer questions than the real exam.
-    const minutes = Math.ceil((exam.minutes * s.questions.length) / exam.questions);
-    s.deadline = Date.now() + minutes * 60000;
-    timer = setInterval(() => tick(s), 1000);
-  }
+  if (mode === "mock") return runExam(s, finish);
 
   document.onkeydown = (e) => onKey(s, e);
   renderQuestion(s);
@@ -94,13 +86,10 @@ function renderQuestion(s) {
   const picks = s.picks[s.index];
   const checked = s.checked[s.index];
   const multi = q.answer.length > 1;
-  const isMock = s.mode === "mock";
   const last = s.index === s.questions.length - 1;
   const domainName = s.exam.domains.find((d) => d.id === q.domainId)?.short;
 
-  const tools = `
-    ${isMock ? `<span class="timer mono" id="timer" role="timer" aria-live="off">${clock(s)}</span>` : ""}
-    <button class="link" id="end">${isMock ? "Finish exam" : "End session"}</button>`;
+  const tools = `<button class="link" id="end">End session</button>`;
 
   const short =
     s.index === 0 && s.questions.length < s.wanted
@@ -114,7 +103,7 @@ function renderQuestion(s) {
     ${progress(s)}
     ${short}
     <form class="question" id="q-form" novalidate>
-      <p class="q-meta mono">Question ${s.index + 1} of ${s.questions.length}${isMock ? "" : ` · ${domainName}`}</p>
+      <p class="q-meta mono">Question ${s.index + 1} of ${s.questions.length} · ${domainName}</p>
       <fieldset>
         <legend class="q-text">${escape(q.question)}</legend>
         ${multi ? `<p class="q-instruction">Choose ${q.answer.length}.</p>` : ""}
@@ -144,7 +133,6 @@ function renderQuestion(s) {
       ${checked ? feedback(q, picks) : ""}
 
       <div class="q-actions">
-        ${isMock && s.index > 0 ? `<button type="button" class="btn btn-secondary" id="prev">Previous</button>` : ""}
         ${primaryButton(s, multi, picks, checked, last)}
       </div>
     </form>`,
@@ -156,9 +144,6 @@ function renderQuestion(s) {
 }
 
 function primaryButton(s, multi, picks, checked, last) {
-  if (s.mode === "mock") {
-    return `<button type="submit" class="btn btn-primary" id="primary">${last ? "Finish exam" : "Next question"}</button>`;
-  }
   if (!checked) {
     const need = s.questions[s.index].answer.length;
     const ready = multi ? picks.length === need : picks.length === 1;
@@ -186,8 +171,7 @@ function progress(s) {
     ${s.questions
       .map((q, i) => {
         let state = "";
-        if (s.mode === "mock") state = s.picks[i].length ? "is-answered" : "";
-        else if (s.checked[i]) state = isCorrect(q, s.picks[i]) ? "is-right" : "is-wrong";
+        if (s.checked[i]) state = isCorrect(q, s.picks[i]) ? "is-right" : "is-wrong";
         return `<li class="${state} ${i === s.index ? "is-current" : ""}"></li>`;
       })
       .join("")}
@@ -204,23 +188,19 @@ function bindQuestion(s) {
     e.preventDefault();
     advance(s);
   });
-  s.root.querySelector("#prev")?.addEventListener("click", () => {
-    s.index--;
-    renderQuestion(s);
-  });
   s.root.querySelector("#end").addEventListener("click", () => endEarly(s));
 }
 
 function updatePrimary(s) {
   const btn = s.root.querySelector("#primary");
-  if (s.mode === "mock" || s.checked[s.index]) return;
+  if (s.checked[s.index]) return;
   const q = s.questions[s.index];
   btn.disabled = s.picks[s.index].length !== q.answer.length;
 }
 
 function advance(s) {
   const last = s.index === s.questions.length - 1;
-  if (s.mode !== "mock" && !s.checked[s.index]) {
+  if (!s.checked[s.index]) {
     if (s.picks[s.index].length !== s.questions[s.index].answer.length) return;
     s.checked[s.index] = true;
     return renderQuestion(s);
@@ -251,37 +231,11 @@ function onKey(s, e) {
 }
 
 function endEarly(s) {
-  if (s.mode === "mock") {
-    const open = s.picks.filter((p) => !p.length).length;
-    const msg = open
-      ? `${open} question${open === 1 ? " is" : "s are"} unanswered and will count as wrong. Finish the exam?`
-      : "Finish the exam and see your score?";
-    if (confirm(msg)) finish(s);
-    return;
-  }
   if (!s.checked.some(Boolean)) {
     if (confirm("You haven't answered any questions. Leave without saving?")) location.hash = "#/";
     return;
   }
   if (confirm("End this session? Only the questions you've checked will be saved.")) finish(s);
-}
-
-/* ---------------- timer ---------------- */
-
-function clock(s) {
-  const left = Math.max(0, Math.round((s.deadline - Date.now()) / 1000));
-  const m = Math.floor(left / 60);
-  const sec = String(left % 60).padStart(2, "0");
-  return `${m}:${sec}`;
-}
-
-function tick(s) {
-  const el = document.getElementById("timer");
-  if (el) {
-    el.textContent = clock(s);
-    el.classList.toggle("is-low", s.deadline - Date.now() < 5 * 60000);
-  }
-  if (Date.now() >= s.deadline) finish(s, { timedOut: true });
 }
 
 /* ---------------- results ---------------- */
@@ -328,6 +282,7 @@ function finish(s, { timedOut = false } = {}) {
       <p class="eyebrow">Session saved</p>
       <h1>${correct} of ${total} correct</h1>
       <p class="spec mono">${pct(correct / total)} · ${Math.max(1, Math.round((Date.now() - s.startedAt) / 60000))} min</p>
+      ${s.mode === "mock" ? scoreReport(s.exam, correct, total, results) : ""}
 
       <h2 class="section-title">By domain</h2>
       <ul class="domain-results">
@@ -364,6 +319,39 @@ function finish(s, { timedOut = false } = {}) {
     window.scrollTo(0, 0);
   });
   window.scrollTo(0, 0);
+}
+
+// AWS reports a scaled score (100–1000, pass 720) and, per section, "Meets Competencies"
+// or "Needs Improvement". Its scaling method isn't public, so this maps percent correct
+// onto the same scale as a rough guide only.
+function scoreReport(exam, correct, total, results) {
+  const scaled = Math.round(100 + 900 * (total ? correct / total : 0));
+  const pass = scaled >= exam.passScore;
+  const meetsAt = (exam.passScore - 100) / 900;
+  return `
+  <div class="score-report ${pass ? "is-pass" : "is-fail"}">
+    <div class="score-head">
+      <div>
+        <p class="eyebrow">Estimated scaled score</p>
+        <p class="score mono">${scaled}<span> / 1000</span></p>
+      </div>
+      <p class="score-verdict">${pass ? "PASS" : "FAIL"}<span>Passing score: ${exam.passScore}</span></p>
+    </div>
+    <table class="competency">
+      <thead><tr><th>Section</th><th>Weight</th><th>Performance</th></tr></thead>
+      <tbody>
+        ${exam.domains
+          .filter((d) => results[d.id])
+          .map((d) => {
+            const r = results[d.id];
+            const ok = r.correct / r.total >= meetsAt;
+            return `<tr><td>${d.name}</td><td class="mono">${d.weight}%</td><td class="${ok ? "meets" : "needs"}">${ok ? "Meets Competencies" : "Needs Improvement"}</td></tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+    <p class="score-note">An estimate. AWS doesn't publish how it scales scores, and the real exam includes 15 unscored questions.</p>
+  </div>`;
 }
 
 function reviewItem(q, picks) {

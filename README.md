@@ -12,6 +12,12 @@ python3 -m http.server 5173
 
 Then open http://localhost:5173. Opening `index.html` directly from the file system won't work, because browsers block ES modules and `fetch` on `file://`.
 
+## Modes
+
+- **Drill**: 20 questions. You see the answer and explanation after each one.
+- **Domain drill**: click a domain block on the dashboard to practise only that domain.
+- **Mock exam**: built to feel like exam day. It has a title bar with a countdown, "Question X of N", **Flag for Review**, Previous / Next, and a **Review Screen** (Review All / Incomplete / Flagged, End Review). You get no feedback until you end the exam. Then you see an estimated scaled score (100–1000, pass 720), "Meets Competencies" / "Needs Improvement" per section, and a full answer review. The timer is 130 minutes for 65 questions, scaled down if the bank has fewer.
+
 ## Publish on GitHub Pages
 
 1. Push this folder to a GitHub repository.
@@ -61,6 +67,7 @@ Questions with a wrong `domainId` or an `answer` that doesn't match a choice are
 - `src/lib/questions.js` — loads and checks questions
 - `src/lib/store.js` — practice history (kept in this browser)
 - `src/app.js` — dashboard
-- `src/practice.js` — practice and results screens
+- `src/practice.js` — drill screens and results
+- `src/exam-mode.js` — mock exam (exam-day style screen)
 
 Verify the domain weightings against the official AWS exam guide.
