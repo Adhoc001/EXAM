@@ -20,7 +20,19 @@ export async function startPractice(root, exam, params) {
   if (mode === "domain" && !domain) return void (location.hash = "#/");
 
   root.innerHTML = shell(exam, titleFor(mode, domain), `<p class="empty">Loading questions…</p>`);
-  const pool = await getQuestions(exam);
+  let pool;
+  try {
+    pool = await getQuestions(exam);
+  } catch (err) {
+    root.innerHTML = shell(
+      exam,
+      titleFor(mode, domain),
+      `<p class="empty">${escape(err.message)}</p>
+       <a class="btn btn-secondary" href="#/">Back to dashboard</a>`,
+    );
+    return;
+  }
+  if (location.hash.split("?")[0] !== "#/practice") return; // user left while loading
   const mastery = store.masteryByDomain(exam, store.getSessions(exam.code));
   const wanted = mode === "mock" ? exam.questions : DRILL_SIZE;
   const picked = pickQuestions(pool, { mode, domainId: domain?.id, count: wanted, mastery });
@@ -29,7 +41,7 @@ export async function startPractice(root, exam, params) {
     root.innerHTML = shell(
       exam,
       titleFor(mode, domain),
-      `<p class="empty">There are no ${domain ? `“${domain.name}”` : exam.code} questions in the bank yet. Add some, then start again.</p>
+      `<p class="empty">There are no ${domain ? `“${domain.short}”` : exam.code} questions in the bank yet. Add some to src/data/questions.json, then start again.</p>
        <a class="btn btn-secondary" href="#/">Back to dashboard</a>`,
     );
     return;
@@ -63,7 +75,7 @@ export async function startPractice(root, exam, params) {
 }
 
 const titleFor = (mode, domain) =>
-  mode === "mock" ? "Mock exam" : domain ? domain.name : "Mixed drill";
+  mode === "mock" ? "Mock exam" : domain ? domain.short : "Mixed drill";
 
 function shell(exam, title, body, extra = "") {
   return `
@@ -84,7 +96,7 @@ function renderQuestion(s) {
   const multi = q.answer.length > 1;
   const isMock = s.mode === "mock";
   const last = s.index === s.questions.length - 1;
-  const domainName = s.exam.domains.find((d) => d.id === q.domainId)?.name;
+  const domainName = s.exam.domains.find((d) => d.id === q.domainId)?.short;
 
   const tools = `
     ${isMock ? `<span class="timer mono" id="timer" role="timer" aria-live="off">${clock(s)}</span>` : ""}
@@ -135,7 +147,6 @@ function renderQuestion(s) {
         ${isMock && s.index > 0 ? `<button type="button" class="btn btn-secondary" id="prev">Previous</button>` : ""}
         ${primaryButton(s, multi, picks, checked, last)}
       </div>
-      <p class="keys-hint">Press ${LETTERS.slice(0, q.shown.length).split("").join(", ")} to choose, Enter to continue.</p>
     </form>`,
     tools,
   );
@@ -292,7 +303,7 @@ function finish(s, { timedOut = false } = {}) {
     if (isCorrect(q, picks)) results[q.domainId].correct++;
   }
 
-  store.addSessions([
+  store.addSession(
     {
       id: crypto.randomUUID(),
       examCode: s.exam.code,
@@ -302,7 +313,7 @@ function finish(s, { timedOut = false } = {}) {
       durationSec: Math.round((Date.now() - s.startedAt) / 1000),
       results,
     },
-  ]);
+  );
 
   const correct = counted.filter((x) => isCorrect(x.q, x.picks)).length;
   const total = counted.length;
@@ -326,7 +337,7 @@ function finish(s, { timedOut = false } = {}) {
             const r = results[d.id];
             return `
           <li>
-            <span class="name">${d.name}</span>
+            <span class="name">${d.short}</span>
             <span class="bar" aria-hidden="true"><span style="width:${(r.correct / r.total) * 100}%"></span></span>
             <span class="mono">${r.correct}/${r.total}</span>
           </li>`;

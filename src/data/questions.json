@@ -1,0 +1,16 @@
+[
+  {
+    "id": "soa-monitoring-001",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A CloudOps engineer needs to track memory utilization of Amazon EC2 Linux instances in Amazon CloudWatch. The metric is not available by default. What should the engineer do?",
+    "choices": [
+      { "id": "a", "text": "Enable detailed monitoring on the instances." },
+      { "id": "b", "text": "Install and configure the CloudWatch agent on the instances." },
+      { "id": "c", "text": "Turn on VPC Flow Logs for the instances' subnets." },
+      { "id": "d", "text": "Create a CloudWatch alarm on the CPUUtilization metric." }
+    ],
+    "answer": ["b"],
+    "explanation": "Memory is an operating-system metric that the hypervisor can't see, so EC2 doesn't publish it. The CloudWatch agent collects it from inside the instance. Detailed monitoring only increases the frequency of the default metrics."
+  }
+]

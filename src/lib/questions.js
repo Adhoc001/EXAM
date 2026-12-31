@@ -1,16 +1,41 @@
-import { SAMPLE_QUESTIONS } from "../data/questions.sample.js";
+// Questions live in src/data/questions.json. Edit that file to add or change questions.
+const QUESTIONS_URL = new URL("../data/questions.json", import.meta.url);
+
+let pending = null;
 
 /**
- * The one place the app gets questions from.
- * When the Firestore bank is ready, replace the body with a query like:
- *   const snap = await getDocs(query(collection(db, "questions"), where("examCode", "==", examCode)));
- *   return snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter(isValid(exam));
+ * Loads every question for the exam from questions.json, once per page load.
+ * Throws an Error whose message is ready to show to the user.
  */
-export async function getQuestions(exam) {
-  return SAMPLE_QUESTIONS.filter((q) => q.examCode === exam.code && isValid(exam)(q));
+export function getQuestions(exam) {
+  pending ??= load(exam).catch((err) => {
+    pending = null; // allow a retry after a failure
+    throw err;
+  });
+  return pending;
 }
 
-/** Skips (and logs) questions that would break a session, e.g. typos in a manual upload. */
+async function load(exam) {
+  let res;
+  try {
+    res = await fetch(QUESTIONS_URL, { cache: "no-cache" });
+  } catch {
+    throw new Error("Couldn't load questions. If you opened index.html directly, run it from a local server instead (see README).");
+  }
+  if (!res.ok) throw new Error(`Couldn't load questions.json (HTTP ${res.status}).`);
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (err) {
+    throw new Error(`questions.json isn't valid JSON: ${err.message}`);
+  }
+  if (!Array.isArray(data)) throw new Error("questions.json must be a list: [ {...}, {...} ].");
+
+  return data.filter((q) => q.examCode === exam.code).filter(isValid(exam));
+}
+
+/** Skips (and logs) questions that would break a session, e.g. typos in questions.json. */
 const isValid = (exam) => (q) => {
   const problems = [];
   if (!exam.domains.some((d) => d.id === q.domainId)) problems.push(`unknown domainId "${q.domainId}"`);
@@ -19,7 +44,7 @@ const isValid = (exam) => (q) => {
   const ids = new Set((q.choices ?? []).map((c) => c.id));
   if (!Array.isArray(q.answer) || !q.answer.length) problems.push("missing answer");
   else if (!q.answer.every((a) => ids.has(a))) problems.push("answer doesn't match a choice id");
-  if (problems.length) console.warn(`Skipped question ${q.id ?? "(no id)"}: ${problems.join(", ")}`);
+  if (problems.length) console.warn(`Skipped question ${q.id}: ${problems.join(", ")}`);
   return problems.length === 0;
 };
 
