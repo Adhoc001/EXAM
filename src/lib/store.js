@@ -63,3 +63,21 @@ export const getStatsReset = (code) => readResets()[code] ?? null;
 
 export const resetStats = (code) =>
   localStorage.setItem(RESET_KEY, JSON.stringify({ ...readResets(), [code]: new Date().toISOString() }));
+
+// "Clear" on the Recent sessions box: it only lists sessions after this moment.
+// Nothing is deleted, so every other part of the dashboard keeps the full history.
+const RECENT_KEY = "drillbook.recentCleared.v1";
+
+const readRecentCleared = () => {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+};
+
+/** ISO time the Recent sessions box was last cleared for this exam, or null. */
+export const getRecentCleared = (code) => readRecentCleared()[code] ?? null;
+
+export const clearRecent = (code) =>
+  localStorage.setItem(RECENT_KEY, JSON.stringify({ ...readRecentCleared(), [code]: new Date().toISOString() }));

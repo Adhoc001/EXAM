@@ -154,8 +154,14 @@ function dashboard(exam) {
               <div class="card-head">
                 <h2 id="recent-title">Recent sessions</h2>
               </div>
-              ${sessionList(exam, sessions)}
-              <button class="link" id="clear-data">Clear history</button>
+              ${(() => {
+                const clearedAt = store.getRecentCleared(exam.code);
+                const shown = clearedAt ? sessions.filter((s) => s.startedAt >= clearedAt) : sessions;
+                return shown.length
+                  ? `${sessionList(exam, shown)}
+                     <button class="link" id="clear-recent">Clear list</button>`
+                  : `<p class="muted small trend-empty">No sessions since you cleared this list.</p>`;
+              })()}
             </section>
           </div>`
         : ""
@@ -308,9 +314,9 @@ function bindDashboard(exam) {
     }
   });
 
-  document.getElementById("clear-data")?.addEventListener("click", () => {
-    if (confirm("Delete your practice history from this browser?")) {
-      store.clearSessions(exam.code);
+  document.getElementById("clear-recent")?.addEventListener("click", () => {
+    if (confirm(`Clear the ${exam.code} Recent sessions list? Only this list is cleared. Your stats, domain accuracy and trend chart keep your full history.`)) {
+      store.clearRecent(exam.code);
       render();
     }
   });
