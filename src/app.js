@@ -78,7 +78,7 @@ function dashboard(exam) {
       <h1 id="exam-title">${exam.name}</h1>
       <p class="spec mono">${exam.questions} questions · ${exam.minutes} min · pass ${exam.passScore}/1000</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#/practice?mode=drill&exam=${exam.code}">Start a ${DRILL_SIZE}-question drill</a>
+        <a class="btn btn-primary" href="#/practice?mode=drill&exam=${exam.code}">Random ${DRILL_SIZE}</a>
         <a class="btn btn-secondary" href="#/practice?mode=mock&exam=${exam.code}">Take a mock exam</a>
       </div>
     </section>
