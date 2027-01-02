@@ -41,16 +41,18 @@ function render() {
 function dashboard(exam) {
   const sessions = store.getSessions(exam.code);
   const mastery = store.masteryByDomain(exam, sessions);
-  const overall = mastery.reduce((a, d) => ({ correct: a.correct + d.correct, total: a.total + d.total }), {
-    correct: 0,
-    total: 0,
-  });
-  const acc = overall.total ? overall.correct / overall.total : null;
+  // Top section: mock exams only, for this exam (sessions are already filtered by exam code).
   // Same estimate the mock exam report uses: scaled = 100 + 900 × accuracy.
   const scaled = (x) => Math.round(100 + 900 * x);
   const passRatio = (exam.passScore - 100) / 900;
   const mocks = sessions.filter((s) => s.mode === "mock").map(store.sessionTotals).filter((t) => t.total);
-  const bestMock = mocks.length ? Math.max(...mocks.map((t) => t.correct / t.total)) : null;
+  const mockAll = mocks.reduce((a, t) => ({ correct: a.correct + t.correct, total: a.total + t.total }), {
+    correct: 0,
+    total: 0,
+  });
+  const mockAcc = mockAll.total ? mockAll.correct / mockAll.total : null;
+  const best = mocks.length ? Math.max(...mocks.map((t) => scaled(t.correct / t.total))) : null;
+  const skipped = missedDays(sessions);
 
   return `
   <div class="dash">
@@ -73,19 +75,24 @@ function dashboard(exam) {
       </div>
     </section>
 
-    <section class="overview" aria-label="Overall progress">
+    <section class="overview" aria-label="Mock exam stats">
       <div class="card hero-card">
-        ${ring(acc, { size: "lg", target: passRatio, label: "Overall accuracy" })}
+        ${ring(mockAcc, { size: "lg", target: passRatio, label: "Mock exam accuracy" })}
         <div class="hero-copy">
-          <p class="card-label">Overall accuracy</p>
-          <p class="hero-detail">${acc === null ? "Answer a few questions to see your numbers." : `${overall.correct} of ${overall.total} correct`}</p>
+          <p class="card-label">Mock exam accuracy</p>
+          <p class="hero-detail">${
+            mockAcc === null
+              ? "Take a mock exam to see your numbers."
+              : `${mockAll.correct} of ${mockAll.total} correct`
+          }</p>
+          ${mocks.length ? `<p class="muted small">across ${plural(mocks.length, "mock exam")}</p>` : ""}
           <p class="legend mono"><span class="tick-key" aria-hidden="true"></span>Pass mark ≈ ${pct(passRatio)}</p>
         </div>
       </div>
       <dl class="stats">
-        ${stat("Estimated score", acc === null ? "—" : scaled(acc), `of 1000 · pass ${exam.passScore}`)}
-        ${stat("Best mock", bestMock === null ? "—" : scaled(bestMock), mocks.length ? `${mocks.length} mock${mocks.length === 1 ? "" : "s"} taken` : "no mocks yet")}
-        ${stat("Answered", overall.total, `${sessions.length} session${sessions.length === 1 ? "" : "s"}`)}
+        ${stat("Mock exams taken", mocks.length, mocks.length ? `${mockAll.total} questions answered` : "none yet")}
+        ${stat("Best score", best ?? "—", best === null ? `of 1000 · pass ${exam.passScore}` : `of 1000 · ${best >= exam.passScore ? "passed" : "below"} ${exam.passScore} pass mark`)}
+        ${stat("Days skipped", skipped?.missed ?? "—", !skipped ? "no practice yet" : skipped.days ? `of the last ${plural(skipped.days, "day")}` : "started today")}
         ${stat("Question bank", `<span id="bank">…</span>`, `<span id="bank-note">checking</span>`)}
       </dl>
     </section>
@@ -136,6 +143,30 @@ function dashboard(exam) {
     }
   </main>
   </div>`;
+}
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/**
+ * Days with no practice at all (any mode) for this exam, counted from the day of your
+ * first session through yesterday. Today isn't counted, since it isn't over yet.
+ */
+function missedDays(sessions) {
+  if (!sessions.length) return null;
+  const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  const practised = new Set(sessions.map((s) => dayKey(new Date(s.startedAt))));
+  const first = new Date(Math.min(...sessions.map((s) => Date.parse(s.startedAt))));
+  const day = new Date(first.getFullYear(), first.getMonth(), first.getDate());
+  const today = new Date();
+  const todayKey = dayKey(today);
+  let days = 0;
+  let missed = 0;
+  while (dayKey(day) !== todayKey && day < today) {
+    days++;
+    if (!practised.has(dayKey(day))) missed++;
+    day.setDate(day.getDate() + 1);
+  }
+  return { missed, days };
 }
 
 /** Donut meter: one ratio against 100%, with an optional pass-mark tick. */
@@ -259,7 +290,7 @@ function bindDashboard(exam) {
     (list) => {
       if (!bank.isConnected) return;
       bank.textContent = list.length;
-      note.textContent = list.length ? "questions ready" : `empty — add to ${exam.questionsFile}`;
+      note.textContent = list.length ? "questions in the bank" : `empty — add to ${exam.questionsFile}`;
     },
     (err) => {
       if (!bank.isConnected) return;
