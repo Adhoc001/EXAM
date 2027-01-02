@@ -1052,3 +1052,200 @@ h2 {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* ---------- dashboard: neumorphism (scoped to .dash, other screens untouched) ---------- */
+
+body:has(> #app > .dash) {
+  background: #e4e8ee;
+}
+
+.dash {
+  --neu-bg: #e4e8ee;
+  --neu-hi: rgb(255 255 255 / 0.85);
+  --neu-lo: rgb(163 177 198 / 0.65);
+  --neu-raise: 8px 8px 18px var(--neu-lo), -8px -8px 18px var(--neu-hi);
+  --neu-raise-sm: 4px 4px 9px var(--neu-lo), -4px -4px 9px var(--neu-hi);
+  --neu-inset: inset 5px 5px 10px var(--neu-lo), inset -5px -5px 10px var(--neu-hi);
+  --neu-inset-sm: inset 2px 2px 5px var(--neu-lo), inset -2px -2px 5px var(--neu-hi);
+
+  min-height: 100vh;
+  padding-bottom: 1px;
+  background: var(--neu-bg);
+}
+
+.dash .topbar {
+  padding-top: 1.75rem;
+}
+
+.dash .wordmark {
+  padding: 0.75rem 1.15rem;
+  border-radius: 999px;
+  box-shadow: var(--neu-raise-sm);
+}
+
+.dash .hero {
+  margin-top: 1rem;
+  padding: 2.75rem;
+  border-radius: 28px;
+  box-shadow: var(--neu-raise);
+}
+
+.dash .eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: var(--neu-inset-sm);
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+/* blueprint: each domain is a recessed well, accuracy fills it */
+
+.dash .blueprint {
+  gap: 1rem;
+}
+
+.dash .block > a {
+  height: 9rem;
+  border-radius: 16px;
+  background: var(--neu-bg);
+  box-shadow: var(--neu-inset);
+}
+
+.dash .block > a:hover {
+  box-shadow: var(--neu-inset), inset 0 0 0 2px rgb(38 56 201 / 0.45);
+}
+
+.dash .block > a:active {
+  box-shadow: inset 7px 7px 14px var(--neu-lo), inset -7px -7px 14px var(--neu-hi);
+}
+
+.dash .fill {
+  inset: auto 6px 6px;
+  height: calc(var(--level) * (100% - 12px));
+  border-radius: 11px;
+  background: linear-gradient(160deg, #4d5ff0, var(--cobalt) 70%);
+  box-shadow: 3px 3px 8px rgb(38 56 201 / 0.35), inset 1px 1px 2px rgb(255 255 255 / 0.35);
+  opacity: min(1, calc(var(--level) * 100));
+}
+
+.dash .block-label {
+  padding: 0.85rem 0.25rem 0;
+}
+
+/* buttons: raised, press in on click */
+
+.dash .actions {
+  gap: 1.25rem;
+}
+
+.dash .btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.95rem 1.4rem;
+  box-shadow: var(--neu-raise-sm);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.dash .btn:hover {
+  box-shadow: var(--neu-raise);
+}
+
+.dash .btn:active {
+  box-shadow: var(--neu-inset-sm);
+  transform: translateY(1px);
+}
+
+.dash .btn-primary {
+  background: linear-gradient(145deg, #3a4de3, #2232b5);
+  box-shadow: 5px 5px 12px rgb(38 56 201 / 0.35), -5px -5px 12px var(--neu-hi);
+}
+
+.dash .btn-primary:hover {
+  background: linear-gradient(145deg, #3447dd, #1d2ca3);
+  box-shadow: 8px 8px 18px rgb(38 56 201 / 0.4), -8px -8px 18px var(--neu-hi);
+}
+
+.dash .btn-primary:active {
+  box-shadow: inset 3px 3px 7px rgb(10 20 110 / 0.5), inset -2px -2px 5px rgb(120 140 255 / 0.35);
+}
+
+.dash .btn-secondary,
+.dash .btn-secondary:hover {
+  background: var(--neu-bg);
+}
+
+.dash .bank {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  box-shadow: var(--neu-inset-sm);
+}
+
+/* recent sessions */
+
+.dash .recent {
+  margin-top: 2.5rem;
+  padding: 2rem 2.75rem;
+  border-top: 0;
+  border-radius: 28px;
+  box-shadow: var(--neu-raise);
+}
+
+.dash .sessions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.dash .sessions li {
+  padding: 0.85rem 1.15rem;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--neu-inset-sm);
+}
+
+.dash .sessions li > .mono:last-child {
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+.dash .link {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  box-shadow: var(--neu-raise-sm);
+  text-decoration: none;
+  transition: box-shadow 0.15s;
+}
+
+.dash .link:active {
+  box-shadow: var(--neu-inset-sm);
+}
+
+@media (max-width: 720px) {
+  .dash .hero,
+  .dash .recent {
+    padding: 1.75rem 1.5rem;
+    border-radius: 22px;
+  }
+
+  .dash .blueprint {
+    gap: 1.25rem;
+  }
+
+  .dash .block > a {
+    height: 1.125rem;
+    border-radius: 999px;
+    box-shadow: var(--neu-inset-sm);
+  }
+
+  .dash .fill {
+    inset: 3px auto 3px 3px;
+    height: auto;
+    width: calc(var(--level) * (100% - 6px));
+    border-radius: 999px;
+    box-shadow: 1px 1px 3px rgb(38 56 201 / 0.35);
+  }
+}

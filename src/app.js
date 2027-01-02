@@ -25,6 +25,7 @@ function dashboard(exam) {
   const mastery = store.masteryByDomain(exam, sessions);
 
   return `
+  <div class="dash">
   <header class="topbar">
     <a class="wordmark" href="#/">Drillbook</a>
   </header>
@@ -53,7 +54,8 @@ function dashboard(exam) {
           </section>`
         : ""
     }
-  </main>`;
+  </main>
+  </div>`;
 }
 
 function blueprint(mastery) {
