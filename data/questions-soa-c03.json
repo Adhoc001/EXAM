@@ -1,0 +1,917 @@
+[
+  {
+    "id": "soa-monitoring-001",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A CloudOps engineer needs to track memory utilization of Amazon EC2 Linux instances in Amazon CloudWatch. The metric is not available by default. What should the engineer do?",
+    "choices": [
+      { "id": "a", "text": "Enable detailed monitoring on the instances." },
+      { "id": "b", "text": "Install and configure the CloudWatch agent on the instances." },
+      { "id": "c", "text": "Turn on VPC Flow Logs for the instances' subnets." },
+      { "id": "d", "text": "Create a CloudWatch alarm on the CPUUtilization metric." }
+    ],
+    "answer": ["b"],
+    "explanation": "Memory is an operating-system metric that the hypervisor can't see, so EC2 doesn't publish it. The CloudWatch agent collects it from inside the instance. Detailed monitoring only increases the frequency of the default metrics."
+  },
+  {
+    "id": "soa-monitoring-002",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "An application writes logs to a CloudWatch Logs log group. The operations team wants an email notification whenever the text \"PaymentFailed\" appears more than 5 times in 5 minutes. What is the MOST operationally efficient solution?",
+    "choices": [
+      { "id": "a", "text": "Create a subscription filter that sends the logs to Amazon S3, and run an Amazon Athena query every 5 minutes." },
+      { "id": "b", "text": "Run a CloudWatch Logs Insights query manually each hour and email the results." },
+      { "id": "c", "text": "Create a metric filter on the log group for \"PaymentFailed\", then create a CloudWatch alarm on the metric that notifies an Amazon SNS topic." },
+      { "id": "d", "text": "Enable AWS CloudTrail data events for the log group and alert on matching events." }
+    ],
+    "answer": ["c"],
+    "explanation": "A metric filter turns matching log lines into a CloudWatch metric. An alarm on that metric with a threshold of 5 over a 5-minute period can publish to an SNS topic with an email subscription. The other options are manual, slow, or don't inspect log contents."
+  },
+  {
+    "id": "soa-monitoring-003",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "An Amazon EC2 instance occasionally becomes unreachable because of problems with the underlying AWS hardware. The company wants the instance to be moved to healthy hardware automatically while keeping its instance ID, private IP address, and attached EBS volumes. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Create a CloudWatch alarm on the StatusCheckFailed_System metric with the EC2 recover action." },
+      { "id": "b", "text": "Create a CloudWatch alarm on the StatusCheckFailed_Instance metric with the EC2 reboot action." },
+      { "id": "c", "text": "Put the instance in an Auto Scaling group with a minimum and maximum of 1." },
+      { "id": "d", "text": "Create an AWS Config rule that stops and starts the instance when it is noncompliant." }
+    ],
+    "answer": ["a"],
+    "explanation": "System status check failures indicate a problem with the host. The recover action migrates the instance to new hardware and keeps the instance ID, private IPs, Elastic IPs, and EBS volumes. An Auto Scaling group would replace the instance with a new one that has a new ID."
+  },
+  {
+    "id": "soa-monitoring-004",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A CloudOps engineer needs to find the 10 client IP addresses that generated the most HTTP 500 errors in the last 24 hours. The application logs are already in CloudWatch Logs. Which solution requires the LEAST effort?",
+    "choices": [
+      { "id": "a", "text": "Export the log group to Amazon S3 and analyze it with Amazon EMR." },
+      { "id": "b", "text": "Use CloudWatch Logs Insights to run a query that filters for status 500 and groups by client IP." },
+      { "id": "c", "text": "Create a CloudWatch dashboard with a number widget for each IP address." },
+      { "id": "d", "text": "Enable VPC Flow Logs and filter on port 443." }
+    ],
+    "answer": ["b"],
+    "explanation": "CloudWatch Logs Insights queries log data in place, with commands such as filter, stats count() by, sort, and limit. Exporting to S3 or EMR is far more work, and VPC Flow Logs don't contain HTTP status codes."
+  },
+  {
+    "id": "soa-monitoring-005",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A team needs Amazon EC2 metrics such as CPUUtilization to be available at 1-minute granularity instead of the default 5 minutes. What should the team do?",
+    "choices": [
+      { "id": "a", "text": "Install the CloudWatch agent and configure a 60-second collection interval for CPU." },
+      { "id": "b", "text": "Enable detailed monitoring on the EC2 instances." },
+      { "id": "c", "text": "Create a high-resolution custom metric for each instance." },
+      { "id": "d", "text": "Increase the CloudWatch metric retention period." }
+    ],
+    "answer": ["b"],
+    "explanation": "Basic monitoring publishes EC2 metrics every 5 minutes. Detailed monitoring publishes the same metrics every 1 minute, for an additional charge. The agent is for OS-level metrics such as memory and disk, not for changing the frequency of the default metrics."
+  },
+  {
+    "id": "soa-monitoring-006",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A company requires that no Amazon S3 bucket allows public read access. When a bucket becomes noncompliant, the public access must be removed automatically. Which solution meets these requirements?",
+    "choices": [
+      { "id": "a", "text": "Create an Amazon EventBridge rule for S3 PutObject events that invokes AWS Lambda." },
+      { "id": "b", "text": "Enable Amazon GuardDuty S3 Protection." },
+      { "id": "c", "text": "Use an AWS Config managed rule that detects publicly readable buckets, with automatic remediation through an AWS Systems Manager Automation runbook." },
+      { "id": "d", "text": "Enable S3 server access logging and review the logs weekly." }
+    ],
+    "answer": ["c"],
+    "explanation": "AWS Config rules continuously evaluate resource configuration. Config remediation can run a Systems Manager Automation runbook automatically when a resource is noncompliant. GuardDuty detects threats but doesn't remediate configuration, and log reviews aren't automatic."
+  },
+  {
+    "id": "soa-monitoring-007",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "An operations team receives too many alerts. They want to be notified only when BOTH high CPU utilization on the web tier AND high target response time on the Application Load Balancer occur at the same time. What should a CloudOps engineer configure?",
+    "choices": [
+      { "id": "a", "text": "Two CloudWatch alarms that both publish to the same SNS topic." },
+      { "id": "b", "text": "A CloudWatch composite alarm with a rule expression that combines the two alarms with AND, and actions only on the composite alarm." },
+      { "id": "c", "text": "A CloudWatch metric math expression that adds CPU and latency together." },
+      { "id": "d", "text": "An AWS Health Dashboard notification." }
+    ],
+    "answer": ["b"],
+    "explanation": "Composite alarms evaluate the states of other alarms using AND, OR, and NOT. Putting actions only on the composite alarm reduces alarm noise. Two separate alarms would still send two independent notifications."
+  },
+  {
+    "id": "soa-monitoring-008",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A company must run an AWS Lambda function every time any Amazon EC2 instance in the account changes to the stopped state. What is the simplest way to achieve this?",
+    "choices": [
+      { "id": "a", "text": "Create an Amazon EventBridge rule with an event pattern for EC2 Instance State-change Notification where state is \"stopped\", and set the Lambda function as the target." },
+      { "id": "b", "text": "Create a CloudWatch alarm on the StatusCheckFailed metric for every instance." },
+      { "id": "c", "text": "Schedule the Lambda function to run every minute and call DescribeInstances." },
+      { "id": "d", "text": "Configure AWS CloudTrail to invoke the Lambda function directly." }
+    ],
+    "answer": ["a"],
+    "explanation": "EC2 publishes instance state-change events to EventBridge. A rule with an event pattern matches them and invokes the Lambda target in near real time, with no polling."
+  },
+  {
+    "id": "soa-monitoring-009",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "Users report that an Amazon RDS for PostgreSQL database is slow at certain times of the day. A CloudOps engineer needs to identify which SQL statements and wait events are causing the database load. Which feature should the engineer use?",
+    "choices": [
+      { "id": "a", "text": "Amazon RDS Enhanced Monitoring" },
+      { "id": "b", "text": "Amazon RDS Performance Insights (CloudWatch Database Insights)" },
+      { "id": "c", "text": "AWS Trusted Advisor" },
+      { "id": "d", "text": "Amazon RDS event subscriptions" }
+    ],
+    "answer": ["b"],
+    "explanation": "Performance Insights shows database load broken down by SQL statement, wait event, host, and user. Enhanced Monitoring shows OS-level metrics such as processes and memory, but not which queries cause load."
+  },
+  {
+    "id": "soa-monitoring-010",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A company wants recommendations for downsizing over-provisioned Amazon EC2 instances and Auto Scaling groups, based on their historical utilization. Which AWS service provides these recommendations?",
+    "choices": [
+      { "id": "a", "text": "AWS Compute Optimizer" },
+      { "id": "b", "text": "AWS Cost and Usage Report" },
+      { "id": "c", "text": "Amazon Inspector" },
+      { "id": "d", "text": "AWS Service Quotas" }
+    ],
+    "answer": ["a"],
+    "explanation": "Compute Optimizer analyzes CloudWatch utilization metrics and recommends better-sized instance types for EC2, Auto Scaling groups, EBS volumes, Lambda functions, and more. The Cost and Usage Report shows spend but doesn't make sizing recommendations."
+  },
+  {
+    "id": "soa-monitoring-011",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A gp2 Amazon EBS volume needs higher IOPS. The current size is enough for the data, and the company does not want to pay for extra storage just to get more IOPS. What should a CloudOps engineer do with the LEAST downtime?",
+    "choices": [
+      { "id": "a", "text": "Create a snapshot and restore it to a larger gp2 volume." },
+      { "id": "b", "text": "Use Elastic Volumes to modify the volume to gp3 and provision the required IOPS." },
+      { "id": "c", "text": "Attach a second gp2 volume and configure RAID 0 inside the instance." },
+      { "id": "d", "text": "Change the instance type to one with instance store volumes." }
+    ],
+    "answer": ["b"],
+    "explanation": "gp2 IOPS scale with volume size, but gp3 lets you provision IOPS and throughput independently of size. Elastic Volumes can change the volume type and performance while the volume stays attached and in use."
+  },
+  {
+    "id": "soa-monitoring-012",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A company has 30 AWS accounts. The operations team wants to view CloudWatch metrics, logs, and traces from all of the accounts from one central account, without copying data. What should a CloudOps engineer set up?",
+    "choices": [
+      { "id": "a", "text": "CloudWatch cross-account observability, with the central account as the monitoring account and the other accounts linked as source accounts." },
+      { "id": "b", "text": "An AWS CloudTrail organization trail." },
+      { "id": "c", "text": "Subscription filters in every account that send logs to an S3 bucket in the central account." },
+      { "id": "d", "text": "A CloudWatch dashboard in each account, shared publicly." }
+    ],
+    "answer": ["a"],
+    "explanation": "CloudWatch cross-account observability links source accounts to a monitoring account, so the monitoring account can search and graph metrics, logs, and traces from all of them. CloudTrail records API activity, not application metrics."
+  },
+  {
+    "id": "soa-monitoring-013",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "Traffic to an application follows a strong daily and weekly pattern. A static CPU threshold causes false alarms during normal peaks and misses problems at night. Which alarm type should a CloudOps engineer use?",
+    "choices": [
+      { "id": "a", "text": "A CloudWatch alarm based on an anomaly detection band." },
+      { "id": "b", "text": "A CloudWatch alarm with a longer evaluation period." },
+      { "id": "c", "text": "A high-resolution alarm with a 10-second period." },
+      { "id": "d", "text": "An AWS Health event alarm." }
+    ],
+    "answer": ["a"],
+    "explanation": "Anomaly detection learns the metric's expected pattern, including daily and weekly seasonality, and alarms when the value goes outside the expected band. A static threshold can't adapt to the time of day."
+  },
+  {
+    "id": "soa-monitoring-014",
+    "examCode": "SOA-C03",
+    "domainId": "monitoring",
+    "question": "A company stores application logs in CloudWatch Logs. Logs must be searchable for 30 days and must then be kept for 7 years at the lowest possible cost. Which combination of steps will meet these requirements? (Select TWO.)",
+    "choices": [
+      { "id": "a", "text": "Set the log group retention period to 7 years." },
+      { "id": "b", "text": "Create a subscription filter that sends the logs to Amazon Data Firehose, which delivers them to Amazon S3." },
+      { "id": "c", "text": "Set the log group retention period to Never expire." },
+      { "id": "d", "text": "Add an S3 Lifecycle rule that transitions the delivered log objects to S3 Glacier Deep Archive." },
+      { "id": "e", "text": "Store the logs on an Amazon EBS volume and take daily snapshots." }
+    ],
+    "answer": ["b", "d"],
+    "explanation": "Firehose delivers a copy of the logs to S3 as they arrive, and an S3 Lifecycle rule moves them to Glacier Deep Archive, the cheapest storage class for long-term retention. Keeping 7 years of logs in CloudWatch Logs (or never expiring them) costs far more than S3 Glacier Deep Archive."
+  },
+  {
+    "id": "soa-reliability-001",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A production Amazon RDS for MySQL database must fail over automatically to a standby in another Availability Zone if the primary fails, with no data loss. What should a CloudOps engineer configure?",
+    "choices": [
+      { "id": "a", "text": "A read replica in another Availability Zone." },
+      { "id": "b", "text": "A Multi-AZ deployment." },
+      { "id": "c", "text": "Automated backups with a 35-day retention period." },
+      { "id": "d", "text": "A cross-Region read replica." }
+    ],
+    "answer": ["b"],
+    "explanation": "Multi-AZ keeps a synchronously replicated standby in another AZ and fails over to it automatically. Read replicas use asynchronous replication and must be promoted manually."
+  },
+  {
+    "id": "soa-reliability-002",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "An Amazon RDS for MySQL database is overloaded by reporting queries that only read data. The application's write workload is small. What is the MOST effective way to reduce load on the primary database?",
+    "choices": [
+      { "id": "a", "text": "Enable Multi-AZ and send the reporting queries to the standby." },
+      { "id": "b", "text": "Create one or more read replicas and point the reporting queries at them." },
+      { "id": "c", "text": "Increase the allocated storage." },
+      { "id": "d", "text": "Turn on automated backups." }
+    ],
+    "answer": ["b"],
+    "explanation": "Read replicas serve read-only traffic, offloading the primary. In a Multi-AZ DB instance deployment, the standby can't serve reads."
+  },
+  {
+    "id": "soa-reliability-003",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "An Auto Scaling group runs web servers behind an Application Load Balancer. When the application hangs, the load balancer marks the instances unhealthy, but the Auto Scaling group doesn't replace them. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Change the Auto Scaling group health check type to ELB." },
+      { "id": "b", "text": "Increase the health check grace period to 15 minutes." },
+      { "id": "c", "text": "Enable detailed monitoring on the instances." },
+      { "id": "d", "text": "Change the ALB health check protocol to TCP." }
+    ],
+    "answer": ["a"],
+    "explanation": "By default, Auto Scaling uses EC2 status checks, which only detect instance-level failures. With the ELB health check type, Auto Scaling also replaces instances that fail the load balancer's health checks."
+  },
+  {
+    "id": "soa-reliability-004",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A company needs a central way to back up Amazon EBS volumes, Amazon RDS databases, and Amazon DynamoDB tables on a schedule, keep the backups for 1 year, and copy them to a second AWS Region. Which solution requires the LEAST operational effort?",
+    "choices": [
+      { "id": "a", "text": "Write AWS Lambda functions that create snapshots and copy them to the other Region." },
+      { "id": "b", "text": "Create an AWS Backup backup plan with a 1-year retention rule and a cross-Region copy, and assign the resources using tags." },
+      { "id": "c", "text": "Use Amazon Data Lifecycle Manager for all three services." },
+      { "id": "d", "text": "Enable S3 Cross-Region Replication." }
+    ],
+    "answer": ["b"],
+    "explanation": "AWS Backup centrally manages scheduled backups, retention, and cross-Region or cross-account copies for many services, and can select resources by tag. Data Lifecycle Manager only covers EBS snapshots and EBS-backed AMIs."
+  },
+  {
+    "id": "soa-reliability-005",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "Users have accidentally deleted and overwritten important objects in an Amazon S3 bucket. The company wants to be able to recover previous versions of objects. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Enable S3 Versioning on the bucket." },
+      { "id": "b", "text": "Enable S3 Transfer Acceleration." },
+      { "id": "c", "text": "Turn on default encryption with SSE-KMS." },
+      { "id": "d", "text": "Move the objects to S3 Standard-Infrequent Access." }
+    ],
+    "answer": ["a"],
+    "explanation": "With Versioning, overwrites create a new version and deletes add a delete marker, so earlier versions can be restored. MFA Delete and S3 Object Lock add further protection."
+  },
+  {
+    "id": "soa-reliability-006",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A company must replicate new objects from an Amazon S3 bucket in us-east-1 to a bucket in eu-west-1 for disaster recovery. Which steps are required? (Select TWO.)",
+    "choices": [
+      { "id": "a", "text": "Enable S3 Versioning on both the source and destination buckets." },
+      { "id": "b", "text": "Enable S3 Transfer Acceleration on the destination bucket." },
+      { "id": "c", "text": "Create a replication rule on the source bucket that uses an IAM role with permission to replicate objects." },
+      { "id": "d", "text": "Create a VPC peering connection between the two Regions." },
+      { "id": "e", "text": "Enable static website hosting on both buckets." }
+    ],
+    "answer": ["a", "c"],
+    "explanation": "S3 Replication requires Versioning on both buckets, and a replication configuration with an IAM role that S3 assumes to copy objects. It runs over the AWS network, with no VPC networking needed. Existing objects need S3 Batch Replication."
+  },
+  {
+    "id": "soa-reliability-007",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A company's disaster recovery requirements are an RPO of 24 hours and an RTO of 24 hours. The company wants the LOWEST cost DR strategy. Which strategy should it choose?",
+    "choices": [
+      { "id": "a", "text": "Multi-site active/active" },
+      { "id": "b", "text": "Warm standby" },
+      { "id": "c", "text": "Pilot light" },
+      { "id": "d", "text": "Backup and restore" }
+    ],
+    "answer": ["d"],
+    "explanation": "With RTO and RPO measured in hours, backup and restore is enough and is the cheapest, because nothing runs in the recovery Region until it's needed. Pilot light, warm standby, and active/active give faster recovery at higher cost."
+  },
+  {
+    "id": "soa-reliability-008",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "An application runs in two AWS Regions. All traffic should go to the primary Region, and Amazon Route 53 should send users to the secondary Region only if the primary becomes unhealthy. Which routing policy should be used?",
+    "choices": [
+      { "id": "a", "text": "Weighted routing" },
+      { "id": "b", "text": "Latency-based routing" },
+      { "id": "c", "text": "Failover routing with health checks" },
+      { "id": "d", "text": "Geolocation routing" }
+    ],
+    "answer": ["c"],
+    "explanation": "Failover routing is for active-passive setups. Route 53 answers with the primary record while its health check passes, and switches to the secondary record when it fails."
+  },
+  {
+    "id": "soa-reliability-009",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A bug in an application corrupted items in an Amazon DynamoDB table 3 hours ago. The company wants to restore the table to its state from just before the corruption. What should have been enabled to allow this?",
+    "choices": [
+      { "id": "a", "text": "DynamoDB Streams" },
+      { "id": "b", "text": "DynamoDB point-in-time recovery (PITR)" },
+      { "id": "c", "text": "DynamoDB Accelerator (DAX)" },
+      { "id": "d", "text": "DynamoDB global tables" }
+    ],
+    "answer": ["b"],
+    "explanation": "PITR provides continuous backups and lets you restore a table to any second within the recovery period (up to 35 days). Streams and global tables would replicate the corruption rather than undo it."
+  },
+  {
+    "id": "soa-reliability-010",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A CloudOps engineer must take daily snapshots of all Amazon EBS volumes tagged Backup=true and delete snapshots older than 14 days. Which solution requires the LEAST effort?",
+    "choices": [
+      { "id": "a", "text": "Create an Amazon Data Lifecycle Manager policy that targets the tag, with a daily schedule and a retention count of 14." },
+      { "id": "b", "text": "Write a cron job on an EC2 instance that calls the CreateSnapshot API." },
+      { "id": "c", "text": "Enable EBS Multi-Attach." },
+      { "id": "d", "text": "Create an S3 Lifecycle rule for the snapshots." }
+    ],
+    "answer": ["a"],
+    "explanation": "Data Lifecycle Manager automates the creation, retention, and deletion of EBS snapshots based on tags. EBS snapshots aren't managed by S3 Lifecycle rules, even though they're stored in S3 behind the scenes."
+  },
+  {
+    "id": "soa-reliability-011",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A web application stores user session data in memory on each EC2 instance. When the Auto Scaling group scales in, users are logged out. What should a CloudOps engineer do to fix this?",
+    "choices": [
+      { "id": "a", "text": "Enable sticky sessions on the load balancer." },
+      { "id": "b", "text": "Store the session data in Amazon ElastiCache." },
+      { "id": "c", "text": "Increase the Auto Scaling group's default cooldown." },
+      { "id": "d", "text": "Use larger EC2 instances so that scale-in happens less often." }
+    ],
+    "answer": ["b"],
+    "explanation": "Moving session state to a shared store, such as ElastiCache (or DynamoDB), makes the web tier stateless, so any instance can serve any user and losing an instance doesn't lose sessions. Sticky sessions still lose the session when the instance is terminated."
+  },
+  {
+    "id": "soa-reliability-012",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "Every weekday at exactly 08:00, traffic to an application rises sharply. The Auto Scaling group takes several minutes to scale out, so users see slow responses. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Create a scheduled action that increases the desired capacity shortly before 08:00 each weekday." },
+      { "id": "b", "text": "Change to a simple scaling policy with a shorter cooldown." },
+      { "id": "c", "text": "Lower the CPU threshold of the existing alarm." },
+      { "id": "d", "text": "Increase the health check grace period." }
+    ],
+    "answer": ["a"],
+    "explanation": "For load that arrives at a known time, scheduled scaling adds capacity before the spike. Reactive policies only respond after metrics have already risen."
+  },
+  {
+    "id": "soa-reliability-013",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A CloudOps engineer wants an Auto Scaling group to keep average CPU utilization at about 50%, adding and removing instances automatically. Which scaling policy is the simplest to configure?",
+    "choices": [
+      { "id": "a", "text": "Step scaling" },
+      { "id": "b", "text": "Target tracking scaling" },
+      { "id": "c", "text": "Scheduled scaling" },
+      { "id": "d", "text": "Manual scaling" }
+    ],
+    "answer": ["b"],
+    "explanation": "Target tracking works like a thermostat. You choose a metric and a target value, and Auto Scaling creates and manages the CloudWatch alarms and capacity changes for you."
+  },
+  {
+    "id": "soa-reliability-014",
+    "examCode": "SOA-C03",
+    "domainId": "reliability",
+    "question": "A company runs Amazon Aurora MySQL in one Region. It needs a disaster recovery copy in another Region with an RPO of about 1 second and the ability to promote it within minutes. Which solution meets these requirements?",
+    "choices": [
+      { "id": "a", "text": "Aurora Global Database" },
+      { "id": "b", "text": "Daily snapshots copied to the other Region" },
+      { "id": "c", "text": "An Aurora Replica in another Availability Zone" },
+      { "id": "d", "text": "AWS Database Migration Service with a weekly full load" }
+    ],
+    "answer": ["a"],
+    "explanation": "Aurora Global Database replicates storage to secondary Regions with typical lag under 1 second, and a secondary Region can be promoted in minutes. An Aurora Replica in another AZ only protects against AZ failure, not Region failure."
+  },
+  {
+    "id": "soa-deployment-001",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "Before updating a production AWS CloudFormation stack, a CloudOps engineer wants to see exactly which resources will be added, modified, or replaced. What should the engineer use?",
+    "choices": [
+      { "id": "a", "text": "A change set" },
+      { "id": "b", "text": "Drift detection" },
+      { "id": "c", "text": "Stack policies" },
+      { "id": "d", "text": "The cfn-lint tool" }
+    ],
+    "answer": ["a"],
+    "explanation": "A change set previews the changes CloudFormation will make, including whether each resource will be replaced, before you execute the update."
+  },
+  {
+    "id": "soa-deployment-002",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A company must deploy the same AWS CloudFormation template, containing IAM roles and an AWS Config rule, to every account in its AWS Organization and in several Regions. New accounts must get the stack automatically. What should be used?",
+    "choices": [
+      { "id": "a", "text": "CloudFormation StackSets with service-managed permissions and automatic deployment enabled" },
+      { "id": "b", "text": "Nested stacks" },
+      { "id": "c", "text": "A CloudFormation macro" },
+      { "id": "d", "text": "An AWS CodePipeline pipeline in each account" }
+    ],
+    "answer": ["a"],
+    "explanation": "StackSets deploy one template to many accounts and Regions. With service-managed permissions through AWS Organizations, automatic deployment adds the stack to new accounts in the target OUs."
+  },
+  {
+    "id": "soa-deployment-003",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "An Amazon RDS database is defined in an AWS CloudFormation stack. The company wants the database to remain, and not be deleted, if the stack is deleted. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Set DeletionPolicy: Retain on the database resource." },
+      { "id": "b", "text": "Enable deletion protection on the RDS instance." },
+      { "id": "c", "text": "Add a stack policy that denies Update:Replace." },
+      { "id": "d", "text": "Set the UpdateReplacePolicy to Delete." }
+    ],
+    "answer": ["a"],
+    "explanation": "DeletionPolicy controls what happens to a resource when it's removed from the stack or the stack is deleted. Retain keeps it, and Snapshot (supported for RDS) takes a final snapshot. RDS deletion protection would just make the stack deletion fail instead of keeping the database outside the stack."
+  },
+  {
+    "id": "soa-deployment-004",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "Engineers sometimes change security groups manually in the console even though the resources are managed by AWS CloudFormation. How can a CloudOps engineer find which resources no longer match the template?",
+    "choices": [
+      { "id": "a", "text": "Run drift detection on the stack." },
+      { "id": "b", "text": "Create a change set from the original template." },
+      { "id": "c", "text": "Enable AWS CloudTrail Insights." },
+      { "id": "d", "text": "Run the stack in rollback mode." }
+    ],
+    "answer": ["a"],
+    "explanation": "Drift detection compares each supported resource's actual configuration with the stack template and reports modified or deleted resources."
+  },
+  {
+    "id": "soa-deployment-005",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A company has 300 Amazon EC2 instances running Windows and Linux. They must be patched automatically every Sunday at 02:00 using an approved baseline. Which solution requires the LEAST effort?",
+    "choices": [
+      { "id": "a", "text": "Use AWS Systems Manager Patch Manager with patch baselines and a maintenance window." },
+      { "id": "b", "text": "Write a script on each instance that runs from cron or Task Scheduler." },
+      { "id": "c", "text": "Replace the instances with new ones every week." },
+      { "id": "d", "text": "Use Amazon Inspector to install patches." }
+    ],
+    "answer": ["a"],
+    "explanation": "Patch Manager applies patch baselines to managed nodes. A maintenance window (or a patch policy in Quick Setup) schedules the run. Inspector finds vulnerabilities but doesn't install patches."
+  },
+  {
+    "id": "soa-deployment-006",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A CloudOps engineer must run a shell command on 200 EC2 instances that are tagged Environment=Prod. The instances are in private subnets and SSH isn't allowed. What is the MOST efficient approach?",
+    "choices": [
+      { "id": "a", "text": "Use AWS Systems Manager Run Command with a tag-based target." },
+      { "id": "b", "text": "Open port 22 temporarily and use a bastion host." },
+      { "id": "c", "text": "Create a new AMI containing the change and relaunch all instances." },
+      { "id": "d", "text": "Use EC2 user data to run the command." }
+    ],
+    "answer": ["a"],
+    "explanation": "Run Command executes commands on managed instances through the SSM Agent, targeting by tag, with no inbound ports needed. User data only runs at launch by default."
+  },
+  {
+    "id": "soa-deployment-007",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A company wants a repeatable pipeline that builds a hardened Amazon Machine Image (AMI) each month, installs the latest updates, runs tests, and distributes the AMI to other Regions. Which service should be used?",
+    "choices": [
+      { "id": "a", "text": "EC2 Image Builder" },
+      { "id": "b", "text": "AWS Elastic Beanstalk" },
+      { "id": "c", "text": "AWS Systems Manager Inventory" },
+      { "id": "d", "text": "AWS CloudShell" }
+    ],
+    "answer": ["a"],
+    "explanation": "EC2 Image Builder automates building, testing, and distributing AMIs and container images on a schedule, using recipes and components."
+  },
+  {
+    "id": "soa-deployment-008",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "An application needs non-secret configuration values, such as feature flags and endpoint URLs, organized in a hierarchy like /app/prod/db-host. The company wants the lowest-cost managed option. What should be used?",
+    "choices": [
+      { "id": "a", "text": "AWS Systems Manager Parameter Store standard parameters" },
+      { "id": "b", "text": "AWS Secrets Manager" },
+      { "id": "c", "text": "Amazon S3 objects with versioning" },
+      { "id": "d", "text": "Amazon DynamoDB" }
+    ],
+    "answer": ["a"],
+    "explanation": "Parameter Store supports hierarchical names and standard parameters at no additional charge. Secrets Manager is designed for secrets that need rotation and costs per secret."
+  },
+  {
+    "id": "soa-deployment-009",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A new launch template version with an updated AMI has been set as the version used by an Auto Scaling group. The existing instances still run the old AMI. How can the engineer replace them gradually while keeping most capacity in service?",
+    "choices": [
+      { "id": "a", "text": "Start an instance refresh with a minimum healthy percentage." },
+      { "id": "b", "text": "Detach all instances from the group." },
+      { "id": "c", "text": "Delete and recreate the Auto Scaling group." },
+      { "id": "d", "text": "Reboot every instance." }
+    ],
+    "answer": ["a"],
+    "explanation": "Instance refresh replaces instances in batches while respecting the minimum healthy percentage, so the application stays available during the rollout."
+  },
+  {
+    "id": "soa-deployment-010",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A development team wants to define AWS infrastructure in TypeScript, using loops and reusable classes, and still deploy it through AWS CloudFormation. Which tool should they use?",
+    "choices": [
+      { "id": "a", "text": "AWS Cloud Development Kit (AWS CDK)" },
+      { "id": "b", "text": "AWS Serverless Application Model (AWS SAM) only" },
+      { "id": "c", "text": "AWS Config" },
+      { "id": "d", "text": "AWS OpsWorks" }
+    ],
+    "answer": ["a"],
+    "explanation": "The AWS CDK lets you define infrastructure in programming languages such as TypeScript, Python, and Java. It synthesizes CloudFormation templates and deploys them as stacks."
+  },
+  {
+    "id": "soa-deployment-011",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "An AWS CloudFormation stack launches an EC2 instance that runs a long installation script. The stack reports CREATE_COMPLETE before the software is ready, so later resources fail. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Add a CreationPolicy to the instance and call cfn-signal at the end of the script." },
+      { "id": "b", "text": "Add a DependsOn attribute to the instance." },
+      { "id": "c", "text": "Increase the stack timeout." },
+      { "id": "d", "text": "Use a DeletionPolicy of Retain." }
+    ],
+    "answer": ["a"],
+    "explanation": "A CreationPolicy makes CloudFormation wait for a success signal (sent with cfn-signal) before marking the resource complete. DependsOn only controls creation order, not whether the software has finished installing."
+  },
+  {
+    "id": "soa-deployment-012",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A company must share a custom AMI with another AWS account. The AMI's EBS snapshots are encrypted with a customer managed AWS KMS key. Which actions are required? (Select TWO.)",
+    "choices": [
+      { "id": "a", "text": "Modify the AMI's launch permissions to add the target account ID." },
+      { "id": "b", "text": "Make the AMI public." },
+      { "id": "c", "text": "Update the KMS key policy to allow the target account to use the key." },
+      { "id": "d", "text": "Copy the AMI to another Region." },
+      { "id": "e", "text": "Re-encrypt the snapshots with the AWS managed key aws/ebs." }
+    ],
+    "answer": ["a", "c"],
+    "explanation": "The target account needs launch permission on the AMI and permission to use the customer managed key. AMIs encrypted with the AWS managed aws/ebs key can't be shared, and public sharing isn't allowed for encrypted AMIs."
+  },
+  {
+    "id": "soa-deployment-013",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A networking AWS CloudFormation stack creates a VPC. Several application stacks need to use the VPC ID without hard-coding it. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Add an Output with an Export name in the networking stack, and use Fn::ImportValue in the application stacks." },
+      { "id": "b", "text": "Copy the VPC ID into each template manually." },
+      { "id": "c", "text": "Use a Mappings section in each application stack." },
+      { "id": "d", "text": "Use Fn::GetAtt across stacks." }
+    ],
+    "answer": ["a"],
+    "explanation": "Exported outputs can be imported by other stacks in the same account and Region with Fn::ImportValue. Fn::GetAtt only works within one template."
+  },
+  {
+    "id": "soa-deployment-014",
+    "examCode": "SOA-C03",
+    "domainId": "deployment",
+    "question": "A company needs to ensure that the CloudWatch agent is always installed and running with an approved configuration on all managed instances, including new ones, and that any drift is corrected automatically. Which AWS Systems Manager capability should be used?",
+    "choices": [
+      { "id": "a", "text": "State Manager associations" },
+      { "id": "b", "text": "Session Manager" },
+      { "id": "c", "text": "Change Calendar" },
+      { "id": "d", "text": "Incident Manager" }
+    ],
+    "answer": ["a"],
+    "explanation": "State Manager associations apply a defined configuration on a schedule and to new instances that match the targets, re-applying it if it drifts."
+  },
+  {
+    "id": "soa-security-001",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "An application on Amazon EC2 needs to read objects from one Amazon S3 bucket. What is the MOST secure way to grant access?",
+    "choices": [
+      { "id": "a", "text": "Create an IAM role with a policy that allows s3:GetObject on that bucket, and attach it to the instance through an instance profile." },
+      { "id": "b", "text": "Store an IAM user's access keys in the application's configuration file." },
+      { "id": "c", "text": "Make the bucket public." },
+      { "id": "d", "text": "Put the access keys in EC2 user data." }
+    ],
+    "answer": ["a"],
+    "explanation": "An IAM role provides temporary, automatically rotated credentials to the instance. Scoping the policy to the one bucket and action follows least privilege. Long-term access keys on instances are a security risk."
+  },
+  {
+    "id": "soa-security-002",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A security team wants to identify resources, such as S3 buckets, IAM roles, and KMS keys, that are shared with principals outside the AWS Organization. Which service should be used?",
+    "choices": [
+      { "id": "a", "text": "IAM Access Analyzer" },
+      { "id": "b", "text": "AWS Trusted Advisor" },
+      { "id": "c", "text": "Amazon Macie" },
+      { "id": "d", "text": "AWS Artifact" }
+    ],
+    "answer": ["a"],
+    "explanation": "IAM Access Analyzer uses automated reasoning on resource policies to find access granted to external principals, relative to your zone of trust (account or organization)."
+  },
+  {
+    "id": "soa-security-003",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company must record all management API activity in every account of its AWS Organization, in all Regions, into one central S3 bucket that member accounts can't modify. What should be configured?",
+    "choices": [
+      { "id": "a", "text": "An AWS CloudTrail organization trail from the management account (or a delegated administrator) that logs to a bucket in a dedicated logging account." },
+      { "id": "b", "text": "A separate CloudTrail trail in each account with its own bucket." },
+      { "id": "c", "text": "VPC Flow Logs in every VPC." },
+      { "id": "d", "text": "AWS Config aggregators." }
+    ],
+    "answer": ["a"],
+    "explanation": "An organization trail automatically logs events for all member accounts, and member accounts can't change or delete it. Sending logs to a locked-down bucket in a separate account protects them."
+  },
+  {
+    "id": "soa-security-004",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company requires every new Amazon EBS volume in a Region to be encrypted, including volumes created by engineers who forget to select encryption. What should a CloudOps engineer do?",
+    "choices": [
+      { "id": "a", "text": "Enable EBS encryption by default for the Region." },
+      { "id": "b", "text": "Write an AWS Lambda function that encrypts volumes after creation." },
+      { "id": "c", "text": "Use an S3 bucket policy." },
+      { "id": "d", "text": "Enable Amazon Macie." }
+    ],
+    "answer": ["a"],
+    "explanation": "With EBS encryption by default enabled, every new volume and snapshot copy in that account and Region is encrypted. Existing unencrypted volumes aren't changed, and can't be encrypted in place."
+  },
+  {
+    "id": "soa-security-005",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "An application connects to an Amazon RDS database with a password. Security policy requires that the password is not stored in code and is rotated automatically every 30 days. Which solution meets these requirements?",
+    "choices": [
+      { "id": "a", "text": "Store the credentials in AWS Secrets Manager with automatic rotation enabled." },
+      { "id": "b", "text": "Store the password in an environment variable." },
+      { "id": "c", "text": "Store the password in Systems Manager Parameter Store as a String parameter." },
+      { "id": "d", "text": "Encrypt the password in the code with AWS KMS." }
+    ],
+    "answer": ["a"],
+    "explanation": "Secrets Manager stores secrets encrypted and has built-in rotation for Amazon RDS credentials. Applications retrieve the current value at runtime."
+  },
+  {
+    "id": "soa-security-006",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company wants continuous threat detection that analyzes AWS CloudTrail events, VPC Flow Logs, and DNS logs to find activity such as cryptocurrency mining or communication with known malicious IPs. Which service should be enabled?",
+    "choices": [
+      { "id": "a", "text": "Amazon GuardDuty" },
+      { "id": "b", "text": "AWS Shield Standard" },
+      { "id": "c", "text": "AWS Config" },
+      { "id": "d", "text": "AWS Firewall Manager" }
+    ],
+    "answer": ["a"],
+    "explanation": "GuardDuty analyzes those data sources with threat intelligence and machine learning and produces security findings. You don't need to turn on VPC Flow Logs or DNS logging yourself for it to use them."
+  },
+  {
+    "id": "soa-security-007",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company uses AWS Organizations. Nobody in any member account, including the root user, should be able to stop AWS CloudTrail logging or delete trails. What should a CloudOps engineer use?",
+    "choices": [
+      { "id": "a", "text": "A service control policy (SCP) that denies cloudtrail:StopLogging and cloudtrail:DeleteTrail, attached to the root or the relevant OUs." },
+      { "id": "b", "text": "An IAM policy attached to each IAM user." },
+      { "id": "c", "text": "An AWS Config rule." },
+      { "id": "d", "text": "An S3 bucket policy on the CloudTrail bucket." }
+    ],
+    "answer": ["a"],
+    "explanation": "SCPs set the maximum permissions for every principal in member accounts, including the root user. They don't affect the management account."
+  },
+  {
+    "id": "soa-security-008",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A security team wants one place to view security findings from GuardDuty, Amazon Inspector, and Macie across all accounts, and to check accounts against standards such as the AWS Foundational Security Best Practices. Which service should be used?",
+    "choices": [
+      { "id": "a", "text": "AWS Security Hub" },
+      { "id": "b", "text": "Amazon Detective" },
+      { "id": "c", "text": "AWS Audit Manager" },
+      { "id": "d", "text": "AWS Control Tower" }
+    ],
+    "answer": ["a"],
+    "explanation": "Security Hub aggregates findings from AWS security services and partners across accounts and Regions, and runs automated checks against security standards."
+  },
+  {
+    "id": "soa-security-009",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company must make sure that an S3 bucket can never be made public and that all requests to it use HTTPS. Which steps meet these requirements? (Select TWO.)",
+    "choices": [
+      { "id": "a", "text": "Turn on S3 Block Public Access for the bucket (or account)." },
+      { "id": "b", "text": "Enable S3 Transfer Acceleration." },
+      { "id": "c", "text": "Add a bucket policy that denies all requests where aws:SecureTransport is false." },
+      { "id": "d", "text": "Enable S3 Object Lock." },
+      { "id": "e", "text": "Use an S3 Lifecycle rule." }
+    ],
+    "answer": ["a", "c"],
+    "explanation": "Block Public Access overrides any ACL or policy that would grant public access. A Deny statement with the condition aws:SecureTransport = false rejects any request made over plain HTTP."
+  },
+  {
+    "id": "soa-security-010",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "A company wants automatic, continuous scanning of its Amazon EC2 instances and Amazon ECR container images for software vulnerabilities (CVEs) and unintended network exposure. Which service should be used?",
+    "choices": [
+      { "id": "a", "text": "Amazon Inspector" },
+      { "id": "b", "text": "Amazon GuardDuty" },
+      { "id": "c", "text": "AWS Trusted Advisor" },
+      { "id": "d", "text": "Amazon Macie" }
+    ],
+    "answer": ["a"],
+    "explanation": "Amazon Inspector continuously scans EC2 instances, ECR images, and Lambda functions for known vulnerabilities and network reachability issues."
+  },
+  {
+    "id": "soa-security-011",
+    "examCode": "SOA-C03",
+    "domainId": "security",
+    "question": "Administrators need interactive shell access to EC2 instances in private subnets. Company policy forbids opening inbound port 22 and requires every session to be logged. What should a CloudOps engineer use?",
+    "choices": [
+      { "id": "a", "text": "AWS Systems Manager Session Manager with session logging to Amazon S3 or CloudWatch Logs." },
+      { "id": "b", "text": "A bastion host with SSH keys." },
+      { "id": "c", "text": "EC2 Instance Connect with a public IP address." },
+      { "id": "d", "text": "A site-to-site VPN." }
+    ],
+    "answer": ["a"],
+    "explanation": "Session Manager connects through the SSM Agent with no inbound ports, uses IAM for access control, and can log session activity to S3 and CloudWatch Logs."
+  },
+  {
+    "id": "soa-networking-001",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "EC2 instances in a private subnet need to download software updates from the internet but must not be reachable from the internet. What should a CloudOps engineer configure?",
+    "choices": [
+      { "id": "a", "text": "A NAT gateway in a public subnet, and a route 0.0.0.0/0 to the NAT gateway in the private subnet's route table." },
+      { "id": "b", "text": "An internet gateway route in the private subnet's route table." },
+      { "id": "c", "text": "A gateway VPC endpoint for Amazon S3." },
+      { "id": "d", "text": "Elastic IP addresses on the private instances." }
+    ],
+    "answer": ["a"],
+    "explanation": "A NAT gateway lets instances start outbound IPv4 connections while blocking inbound connections from the internet. The NAT gateway itself needs to be in a public subnet with a route to an internet gateway."
+  },
+  {
+    "id": "soa-networking-002",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "EC2 instances in private subnets read and write large amounts of data to Amazon S3 in the same Region. The company wants this traffic to stay off the internet and to stop paying NAT gateway data processing charges for it. What should be done?",
+    "choices": [
+      { "id": "a", "text": "Create a gateway VPC endpoint for Amazon S3 and associate it with the private subnets' route tables." },
+      { "id": "b", "text": "Create an S3 Transfer Acceleration endpoint." },
+      { "id": "c", "text": "Add a second NAT gateway." },
+      { "id": "d", "text": "Use an AWS Direct Connect connection." }
+    ],
+    "answer": ["a"],
+    "explanation": "Gateway endpoints for S3 and DynamoDB add routes to the route table and have no hourly or data processing charge. Traffic stays on the AWS network."
+  },
+  {
+    "id": "soa-networking-003",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A CloudOps engineer must block all traffic from one specific malicious IP address to every instance in a subnet. Which is the correct control to use?",
+    "choices": [
+      { "id": "a", "text": "Add a deny rule to the subnet's network ACL." },
+      { "id": "b", "text": "Add a deny rule to the instances' security group." },
+      { "id": "c", "text": "Remove the route to the internet gateway." },
+      { "id": "d", "text": "Use AWS Shield Standard." }
+    ],
+    "answer": ["a"],
+    "explanation": "Security groups only support allow rules. Network ACLs support explicit deny rules, evaluated in rule-number order, at the subnet level."
+  },
+  {
+    "id": "soa-networking-004",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A web server in a public subnet uses a custom network ACL. The inbound rules allow TCP 443 from 0.0.0.0/0, and the outbound rules allow only TCP 443. Clients can't load the website. What should a CloudOps engineer change?",
+    "choices": [
+      { "id": "a", "text": "Add an outbound network ACL rule allowing TCP ports 1024–65535 to 0.0.0.0/0." },
+      { "id": "b", "text": "Add an inbound security group rule for port 80." },
+      { "id": "c", "text": "Add an outbound security group rule for port 443." },
+      { "id": "d", "text": "Attach a second elastic network interface." }
+    ],
+    "answer": ["a"],
+    "explanation": "Network ACLs are stateless, so response traffic must be explicitly allowed. Responses go back to the client's ephemeral port, so outbound ephemeral ports (1024–65535) must be allowed. Security groups are stateful and handle return traffic automatically."
+  },
+  {
+    "id": "soa-networking-005",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "Connections between two EC2 instances are failing. A CloudOps engineer wants to see whether the traffic is being accepted or rejected, including source and destination IPs and ports. What should the engineer enable?",
+    "choices": [
+      { "id": "a", "text": "VPC Flow Logs" },
+      { "id": "b", "text": "AWS CloudTrail data events" },
+      { "id": "c", "text": "Amazon Route 53 query logging" },
+      { "id": "d", "text": "S3 server access logging" }
+    ],
+    "answer": ["a"],
+    "explanation": "VPC Flow Logs record IP traffic metadata for network interfaces, including ACCEPT or REJECT, addresses, ports, and protocol. They don't capture packet payloads; that needs Traffic Mirroring."
+  },
+  {
+    "id": "soa-networking-006",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A company has 40 VPCs in several accounts and an on-premises network connected by VPN. It wants a hub-and-spoke design so that every VPC and the on-premises network can communicate without managing many peering connections. What should be used?",
+    "choices": [
+      { "id": "a", "text": "AWS Transit Gateway" },
+      { "id": "b", "text": "VPC peering between every pair of VPCs" },
+      { "id": "c", "text": "AWS PrivateLink" },
+      { "id": "d", "text": "Internet gateways in every VPC" }
+    ],
+    "answer": ["a"],
+    "explanation": "Transit Gateway acts as a regional router that connects VPCs and VPN or Direct Connect attachments, with route tables to control traffic. Full-mesh peering doesn't scale, and peering isn't transitive."
+  },
+  {
+    "id": "soa-networking-007",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A company serves static website files from an Amazon S3 bucket through Amazon CloudFront. Users must not be able to bypass CloudFront and access the bucket directly. What should a CloudOps engineer configure?",
+    "choices": [
+      { "id": "a", "text": "CloudFront origin access control (OAC), and a bucket policy that allows only that CloudFront distribution." },
+      { "id": "b", "text": "S3 static website hosting with public read access." },
+      { "id": "c", "text": "S3 Transfer Acceleration." },
+      { "id": "d", "text": "A CloudFront signed cookie for every user." }
+    ],
+    "answer": ["a"],
+    "explanation": "OAC signs CloudFront's requests to S3. The bucket policy grants access only to the CloudFront service principal for that distribution, and the bucket stays private."
+  },
+  {
+    "id": "soa-networking-008",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A company runs the same application in us-east-1, eu-west-1, and ap-southeast-1. Users should be sent to the Region that gives them the fastest response. Which Amazon Route 53 routing policy should be used?",
+    "choices": [
+      { "id": "a", "text": "Latency-based routing" },
+      { "id": "b", "text": "Geolocation routing" },
+      { "id": "c", "text": "Simple routing" },
+      { "id": "d", "text": "Multivalue answer routing" }
+    ],
+    "answer": ["a"],
+    "explanation": "Latency-based routing answers with the record for the Region that has the lowest measured network latency for the user. Geolocation routes by the user's location, which isn't always the fastest path."
+  },
+  {
+    "id": "soa-networking-009",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A company wants its root domain, example.com (the zone apex), to point to an Application Load Balancer, using Amazon Route 53. What type of record should be created?",
+    "choices": [
+      { "id": "a", "text": "An alias record that points to the load balancer" },
+      { "id": "b", "text": "A CNAME record for example.com" },
+      { "id": "c", "text": "An A record containing the load balancer's current IP addresses" },
+      { "id": "d", "text": "An MX record" }
+    ],
+    "answer": ["a"],
+    "explanation": "DNS doesn't allow a CNAME at the zone apex. Route 53 alias records can point the apex to AWS resources such as load balancers and CloudFront, and they follow the target's changing IP addresses."
+  },
+  {
+    "id": "soa-networking-010",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "Servers in an on-premises data center, connected by AWS Direct Connect, must resolve hostnames in an Amazon Route 53 private hosted zone. What should a CloudOps engineer configure?",
+    "choices": [
+      { "id": "a", "text": "A Route 53 Resolver inbound endpoint, with the on-premises DNS servers forwarding the domain to its IP addresses." },
+      { "id": "b", "text": "A Route 53 Resolver outbound endpoint." },
+      { "id": "c", "text": "A public hosted zone with the same records." },
+      { "id": "d", "text": "DHCP options sets in the VPC." }
+    ],
+    "answer": ["a"],
+    "explanation": "Inbound endpoints let DNS resolvers outside the VPC send queries into Route 53 Resolver. Outbound endpoints work in the other direction, forwarding queries from the VPC to on-premises DNS."
+  },
+  {
+    "id": "soa-networking-011",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A global gaming company needs two static IP addresses that clients can allow-list, and wants user traffic to enter the AWS global network at the nearest edge location before reaching the application in two Regions. Which service should be used?",
+    "choices": [
+      { "id": "a", "text": "AWS Global Accelerator" },
+      { "id": "b", "text": "Amazon CloudFront" },
+      { "id": "c", "text": "Route 53 geoproximity routing" },
+      { "id": "d", "text": "An internet-facing Network Load Balancer in one Region" }
+    ],
+    "answer": ["a"],
+    "explanation": "Global Accelerator provides two static anycast IP addresses and routes traffic over the AWS backbone to healthy endpoints in multiple Regions. It also works for TCP and UDP traffic that isn't HTTP."
+  },
+  {
+    "id": "soa-networking-012",
+    "examCode": "SOA-C03",
+    "domainId": "networking",
+    "question": "A public web application behind an Application Load Balancer is receiving SQL injection attempts and floods of requests from individual IP addresses. Which steps will help protect it? (Select TWO.)",
+    "choices": [
+      { "id": "a", "text": "Associate an AWS WAF web ACL with the load balancer that uses the AWS managed SQL database rule group." },
+      { "id": "b", "text": "Add a rate-based rule to the AWS WAF web ACL." },
+      { "id": "c", "text": "Change the load balancer to a Network Load Balancer." },
+      { "id": "d", "text": "Add a deny rule to the security group for each attacking IP." },
+      { "id": "e", "text": "Enable VPC Flow Logs." }
+    ],
+    "answer": ["a", "b"],
+    "explanation": "AWS WAF inspects HTTP requests. Managed rule groups block common SQL injection patterns, and rate-based rules temporarily block IPs that send too many requests. Security groups can't contain deny rules."
+  }
+]

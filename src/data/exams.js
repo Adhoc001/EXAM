@@ -5,7 +5,7 @@
 const SOA = {
   code: "SOA-C03",
   name: "CloudOps Engineer – Associate",
-  questionsFile: "questions.json",
+  questionsFile: "questions-soa-c03.json",
   questions: 65,
   minutes: 130,
   passScore: 720,
@@ -34,5 +34,20 @@ const AIF = {
   ],
 };
 
+const CLF = {
+  code: "CLF-C02",
+  name: "Cloud Practitioner",
+  questionsFile: "questions-clf-c02.json",
+  questions: 65,
+  minutes: 90,
+  passScore: 700,
+  domains: [
+    { id: "cloud-concepts", name: "Cloud concepts", short: "Cloud concepts", weight: 24 },
+    { id: "security", name: "Security and compliance", short: "Security and compliance", weight: 30 },
+    { id: "technology", name: "Cloud technology and services", short: "Technology and services", weight: 34 },
+    { id: "billing", name: "Billing, pricing, and support", short: "Billing and support", weight: 12 },
+  ],
+};
+
 /** In tab order. The first one is the default. */
-export const EXAMS = [SOA, AIF];
+export const EXAMS = [SOA, AIF, CLF];

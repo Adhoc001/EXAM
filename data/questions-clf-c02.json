@@ -1,0 +1,1837 @@
+[
+  {
+    "id": "clf-cloud-concepts-001",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A startup doesn't want to buy servers up front. It wants to pay only for the computing resources it uses each month. Which advantage of cloud computing does this describe?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Trade fixed expense for variable expense"
+      },
+      {
+        "id": "b",
+        "text": "Go global in minutes"
+      },
+      {
+        "id": "c",
+        "text": "Benefit from massive economies of scale"
+      },
+      {
+        "id": "d",
+        "text": "Stop spending money running and maintaining data centers"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Instead of investing heavily in data centers and servers before knowing how they'll be used, you pay only for the IT resources you consume."
+  },
+  {
+    "id": "clf-cloud-concepts-002",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company often buys too many servers for some projects and too few for others. How does moving to AWS help with this problem?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "It removes the need to guess infrastructure capacity."
+      },
+      {
+        "id": "b",
+        "text": "It guarantees that resources never fail."
+      },
+      {
+        "id": "c",
+        "text": "It removes all security responsibilities."
+      },
+      {
+        "id": "d",
+        "text": "It provides free hardware."
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "In the cloud you can use as much or as little capacity as you need and scale up or down within minutes, so you stop guessing capacity."
+  },
+  {
+    "id": "clf-cloud-concepts-003",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "Why can AWS offer lower pay-as-you-go prices than most companies can achieve in their own data centers?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Economies of scale from the combined usage of hundreds of thousands of customers"
+      },
+      {
+        "id": "b",
+        "text": "AWS only supports a small number of instance types"
+      },
+      {
+        "id": "c",
+        "text": "AWS doesn't charge for data transfer"
+      },
+      {
+        "id": "d",
+        "text": "Customers must sign a 10-year contract"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Usage from many customers is aggregated in the cloud, which lets AWS achieve higher economies of scale and pass the savings on as lower prices."
+  },
+  {
+    "id": "clf-cloud-concepts-004",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company wants to launch its application for customers in Europe and Asia within days, without building any data centers. Which advantage of cloud computing does this describe?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Go global in minutes"
+      },
+      {
+        "id": "b",
+        "text": "Trade fixed expense for variable expense"
+      },
+      {
+        "id": "c",
+        "text": "Stop guessing capacity"
+      },
+      {
+        "id": "d",
+        "text": "Increase the total cost of ownership"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "With AWS Regions around the world, you can deploy an application in multiple Regions quickly, bringing it closer to users at low cost."
+  },
+  {
+    "id": "clf-cloud-concepts-005",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "An online store's traffic rises sharply during a sale and then falls. Its resources grow automatically during the sale and shrink afterward. Which cloud concept is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Elasticity"
+      },
+      {
+        "id": "b",
+        "text": "Fault tolerance"
+      },
+      {
+        "id": "c",
+        "text": "Durability"
+      },
+      {
+        "id": "d",
+        "text": "Data sovereignty"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Elasticity is the ability to acquire resources as you need them and release them when you no longer need them, often automatically."
+  },
+  {
+    "id": "clf-cloud-concepts-006",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company wants its web application to keep running if one data center fails. What is the recommended design?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Deploy the application across multiple Availability Zones"
+      },
+      {
+        "id": "b",
+        "text": "Use a larger EC2 instance in one Availability Zone"
+      },
+      {
+        "id": "c",
+        "text": "Store backups on the same instance"
+      },
+      {
+        "id": "d",
+        "text": "Use only one subnet"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Availability Zones are isolated from each other's failures. Running across multiple AZs makes the application highly available."
+  },
+  {
+    "id": "clf-cloud-concepts-007",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "Which of the following are pillars of the AWS Well-Architected Framework? (Select TWO.)",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Operational excellence"
+      },
+      {
+        "id": "b",
+        "text": "Sustainability"
+      },
+      {
+        "id": "c",
+        "text": "Elasticity"
+      },
+      {
+        "id": "d",
+        "text": "Scalability"
+      },
+      {
+        "id": "e",
+        "text": "Agility"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "The six pillars are operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability."
+  },
+  {
+    "id": "clf-cloud-concepts-008",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "Which pillar of the AWS Well-Architected Framework focuses on a workload's ability to recover from failures and meet demand?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Reliability"
+      },
+      {
+        "id": "b",
+        "text": "Performance efficiency"
+      },
+      {
+        "id": "c",
+        "text": "Cost optimization"
+      },
+      {
+        "id": "d",
+        "text": "Operational excellence"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The reliability pillar covers a workload performing its intended function correctly and consistently, including recovering from failure."
+  },
+  {
+    "id": "clf-cloud-concepts-009",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company moving to AWS needs to train staff and manage organizational change. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) focuses on this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "People"
+      },
+      {
+        "id": "b",
+        "text": "Platform"
+      },
+      {
+        "id": "c",
+        "text": "Operations"
+      },
+      {
+        "id": "d",
+        "text": "Security"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The people perspective bridges technology and business. It covers culture, organizational structure, leadership, and workforce skills."
+  },
+  {
+    "id": "clf-cloud-concepts-010",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company wants to move its on-premises virtual machines to Amazon EC2 as quickly as possible, without changing the applications. Which migration strategy is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Rehost (lift and shift)"
+      },
+      {
+        "id": "b",
+        "text": "Refactor"
+      },
+      {
+        "id": "c",
+        "text": "Repurchase"
+      },
+      {
+        "id": "d",
+        "text": "Retire"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Rehosting moves applications to the cloud without changes. It's often the fastest way to migrate."
+  },
+  {
+    "id": "clf-cloud-concepts-011",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company moves its self-managed database to Amazon RDS so that AWS handles patching and backups. The application code stays the same. Which migration strategy is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Replatform"
+      },
+      {
+        "id": "b",
+        "text": "Rehost"
+      },
+      {
+        "id": "c",
+        "text": "Refactor"
+      },
+      {
+        "id": "d",
+        "text": "Retain"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Replatforming (lift, tinker, and shift) makes a few cloud optimizations, such as moving to a managed database, without changing the core architecture."
+  },
+  {
+    "id": "clf-cloud-concepts-012",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "During a migration review, a company finds applications that no one uses anymore. It decides to shut them down instead of moving them. Which migration strategy is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Retire"
+      },
+      {
+        "id": "b",
+        "text": "Retain"
+      },
+      {
+        "id": "c",
+        "text": "Relocate"
+      },
+      {
+        "id": "d",
+        "text": "Rehost"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Retiring means decommissioning applications that are no longer needed, which reduces what has to be migrated and maintained."
+  },
+  {
+    "id": "clf-cloud-concepts-013",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A company keeps some workloads in its own data center and connects them to resources running in AWS. Which cloud deployment model is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Hybrid"
+      },
+      {
+        "id": "b",
+        "text": "Cloud-native (all in the cloud)"
+      },
+      {
+        "id": "c",
+        "text": "On-premises only"
+      },
+      {
+        "id": "d",
+        "text": "Single-tenant"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "A hybrid deployment connects cloud resources with on-premises infrastructure."
+  },
+  {
+    "id": "clf-cloud-concepts-014",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A customer launches Amazon EC2 instances and manages the operating system, software, and data. Which cloud computing model is this?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Infrastructure as a service (IaaS)"
+      },
+      {
+        "id": "b",
+        "text": "Software as a service (SaaS)"
+      },
+      {
+        "id": "c",
+        "text": "Platform as a service (PaaS)"
+      },
+      {
+        "id": "d",
+        "text": "Function as a service (FaaS)"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "IaaS provides the basic building blocks, such as compute, networking, and storage. The customer manages the OS and everything above it."
+  },
+  {
+    "id": "clf-cloud-concepts-015",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "A development team can now try a new idea in minutes and delete the resources if it fails, at very low cost. Which cloud benefit does this describe?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Increased speed and agility"
+      },
+      {
+        "id": "b",
+        "text": "Data sovereignty"
+      },
+      {
+        "id": "c",
+        "text": "Fixed capacity"
+      },
+      {
+        "id": "d",
+        "text": "Vendor lock-in"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Because resources are available on demand, teams can experiment quickly and cheaply, which increases agility."
+  },
+  {
+    "id": "clf-cloud-concepts-016",
+    "examCode": "CLF-C02",
+    "domainId": "cloud-concepts",
+    "question": "Which pillar of the AWS Well-Architected Framework focuses on reducing the environmental impact of running workloads?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Sustainability"
+      },
+      {
+        "id": "b",
+        "text": "Cost optimization"
+      },
+      {
+        "id": "c",
+        "text": "Security"
+      },
+      {
+        "id": "d",
+        "text": "Reliability"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The sustainability pillar focuses on minimizing environmental impact, for example by maximizing utilization and using efficient hardware and services."
+  },
+  {
+    "id": "clf-security-001",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Under the AWS shared responsibility model, which tasks are the customer's responsibility? (Select TWO.)",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Configuring security groups"
+      },
+      {
+        "id": "b",
+        "text": "Encrypting data"
+      },
+      {
+        "id": "c",
+        "text": "Physical security of data centers"
+      },
+      {
+        "id": "d",
+        "text": "Maintaining the hypervisor"
+      },
+      {
+        "id": "e",
+        "text": "Replacing failed disks in AWS hardware"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "AWS is responsible for security of the cloud: facilities, hardware, and the virtualization layer. Customers are responsible for security in the cloud, such as firewall settings, data, and encryption."
+  },
+  {
+    "id": "clf-security-002",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Under the AWS shared responsibility model, who is responsible for patching the guest operating system on an Amazon EC2 instance?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "The customer"
+      },
+      {
+        "id": "b",
+        "text": "AWS"
+      },
+      {
+        "id": "c",
+        "text": "The hardware vendor"
+      },
+      {
+        "id": "d",
+        "text": "AWS and the customer share it equally"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "EC2 is infrastructure as a service. The customer manages the guest OS, including updates and security patches."
+  },
+  {
+    "id": "clf-security-003",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company uses Amazon RDS for its database. Who is responsible for patching the database engine software?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS"
+      },
+      {
+        "id": "b",
+        "text": "The customer"
+      },
+      {
+        "id": "c",
+        "text": "The database vendor"
+      },
+      {
+        "id": "d",
+        "text": "No one; it's never patched"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "RDS is a managed service. AWS handles OS and database engine patching, while the customer manages database users, access, and data."
+  },
+  {
+    "id": "clf-security-004",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "What is a best practice for the AWS account root user?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Enable MFA and don't use it for everyday tasks"
+      },
+      {
+        "id": "b",
+        "text": "Share its password with the administrator team"
+      },
+      {
+        "id": "c",
+        "text": "Create access keys for it and use them in applications"
+      },
+      {
+        "id": "d",
+        "text": "Use it for all daily administration"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The root user has unrestricted access. Protect it with MFA, and use IAM users or roles for everyday work."
+  },
+  {
+    "id": "clf-security-005",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Which task can be performed only by the AWS account root user?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Closing the AWS account"
+      },
+      {
+        "id": "b",
+        "text": "Launching an EC2 instance"
+      },
+      {
+        "id": "c",
+        "text": "Creating an S3 bucket"
+      },
+      {
+        "id": "d",
+        "text": "Viewing the billing dashboard after access has been granted to IAM users"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "A few tasks, such as closing the account or changing some account settings, require the root user. Most other tasks can be delegated to IAM identities."
+  },
+  {
+    "id": "clf-security-006",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "An application running on Amazon EC2 needs to read objects from an Amazon S3 bucket. What is the most secure way to give it access?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Attach an IAM role to the EC2 instance"
+      },
+      {
+        "id": "b",
+        "text": "Store an IAM user's access keys in the application code"
+      },
+      {
+        "id": "c",
+        "text": "Make the bucket public"
+      },
+      {
+        "id": "d",
+        "text": "Use the root user's access keys"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "An IAM role provides temporary credentials that rotate automatically, so no long-term keys are stored on the instance."
+  },
+  {
+    "id": "clf-security-007",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company has 50 developers who all need the same permissions. What is the easiest way to manage their permissions?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Add them to an IAM user group and attach a policy to the group"
+      },
+      {
+        "id": "b",
+        "text": "Attach the same policy to each user one by one"
+      },
+      {
+        "id": "c",
+        "text": "Give them all the root user password"
+      },
+      {
+        "id": "d",
+        "text": "Create one shared IAM user for everyone"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "IAM user groups let you attach policies once and apply them to every user in the group."
+  },
+  {
+    "id": "clf-security-008",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Which security principle means granting users only the permissions they need to do their job?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Least privilege"
+      },
+      {
+        "id": "b",
+        "text": "Defense in depth"
+      },
+      {
+        "id": "c",
+        "text": "Separation of duties"
+      },
+      {
+        "id": "d",
+        "text": "Encryption in transit"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The principle of least privilege grants only the permissions required, which reduces the impact of mistakes or compromised credentials."
+  },
+  {
+    "id": "clf-security-009",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company wants employees to sign in once and access multiple AWS accounts and business applications. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS IAM Identity Center"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Cognito"
+      },
+      {
+        "id": "c",
+        "text": "AWS Secrets Manager"
+      },
+      {
+        "id": "d",
+        "text": "AWS Shield"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "IAM Identity Center (the successor to AWS Single Sign-On) provides centralized single sign-on access to multiple AWS accounts and applications."
+  },
+  {
+    "id": "clf-security-010",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company with many AWS accounts wants to prevent every account from using certain AWS services, including administrators in those accounts. What should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Service control policies (SCPs) in AWS Organizations"
+      },
+      {
+        "id": "b",
+        "text": "Security groups"
+      },
+      {
+        "id": "c",
+        "text": "Network ACLs"
+      },
+      {
+        "id": "d",
+        "text": "AWS Budgets"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "SCPs set the maximum permissions for accounts in an organization. They apply to all users and roles in member accounts, including administrators."
+  },
+  {
+    "id": "clf-security-011",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "An auditor asks for AWS SOC reports and ISO certifications. Where can the company download them?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "b",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "c",
+        "text": "AWS Config"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Inspector"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS Artifact is a self-service portal for AWS compliance reports and agreements."
+  },
+  {
+    "id": "clf-security-012",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company wants a service that continuously monitors its AWS accounts for malicious activity, such as unusual API calls or communication with known bad IP addresses. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "c",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Macie"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "GuardDuty is a threat detection service. It analyzes sources such as CloudTrail events, VPC Flow Logs, and DNS logs."
+  },
+  {
+    "id": "clf-security-013",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company wants to automatically scan its Amazon EC2 instances and container images for software vulnerabilities. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "b",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "c",
+        "text": "AWS Shield"
+      },
+      {
+        "id": "d",
+        "text": "AWS WAF"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Amazon Inspector scans EC2 instances, container images in Amazon ECR, and Lambda functions for software vulnerabilities and unintended network exposure."
+  },
+  {
+    "id": "clf-security-014",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Which AWS service provides protection against distributed denial of service (DDoS) attacks, with a standard tier included at no extra cost?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Shield"
+      },
+      {
+        "id": "b",
+        "text": "AWS WAF"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "d",
+        "text": "AWS Key Management Service"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS Shield Standard is automatically included at no extra charge. Shield Advanced adds more protection and 24/7 access to the Shield Response Team."
+  },
+  {
+    "id": "clf-security-015",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company wants to block common web attacks, such as SQL injection and cross-site scripting, before they reach its web application. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS WAF"
+      },
+      {
+        "id": "b",
+        "text": "AWS Shield Standard"
+      },
+      {
+        "id": "c",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "d",
+        "text": "Network ACLs"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS WAF is a web application firewall. It filters HTTP(S) requests with rules, including managed rules for common attacks."
+  },
+  {
+    "id": "clf-security-016",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company needs to create and control the encryption keys used to encrypt data in Amazon S3 and Amazon EBS. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Key Management Service (AWS KMS)"
+      },
+      {
+        "id": "b",
+        "text": "AWS Secrets Manager"
+      },
+      {
+        "id": "c",
+        "text": "AWS Certificate Manager"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Macie"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS KMS creates and manages encryption keys, and it integrates with most AWS services that encrypt data."
+  },
+  {
+    "id": "clf-security-017",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A company wants to store database passwords securely and rotate them automatically. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Secrets Manager"
+      },
+      {
+        "id": "b",
+        "text": "AWS KMS"
+      },
+      {
+        "id": "c",
+        "text": "Amazon S3"
+      },
+      {
+        "id": "d",
+        "text": "AWS Systems Manager Run Command"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Secrets Manager stores secrets such as database credentials and can rotate them automatically on a schedule."
+  },
+  {
+    "id": "clf-security-018",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "Which feature acts as a stateful virtual firewall that controls traffic at the level of an individual EC2 instance?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Security group"
+      },
+      {
+        "id": "b",
+        "text": "Network ACL"
+      },
+      {
+        "id": "c",
+        "text": "AWS Shield"
+      },
+      {
+        "id": "d",
+        "text": "Route table"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Security groups are stateful and work at the instance (network interface) level. Network ACLs are stateless and work at the subnet level."
+  },
+  {
+    "id": "clf-security-019",
+    "examCode": "CLF-C02",
+    "domainId": "security",
+    "question": "A security team needs a record of who deleted an Amazon S3 bucket, and when. Which service provides this information?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "b",
+        "text": "Amazon CloudWatch metrics"
+      },
+      {
+        "id": "c",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "d",
+        "text": "AWS Cost Explorer"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "CloudTrail records API activity in the account, including the identity of the caller, the time, and the source IP address."
+  },
+  {
+    "id": "clf-technology-001",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "Which factors should a company consider when choosing an AWS Region for a new workload? (Select TWO.)",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Data residency and compliance requirements"
+      },
+      {
+        "id": "b",
+        "text": "Latency to the company's users"
+      },
+      {
+        "id": "c",
+        "text": "The number of IAM users in the account"
+      },
+      {
+        "id": "d",
+        "text": "The color scheme of the AWS Management Console"
+      },
+      {
+        "id": "e",
+        "text": "The company's total number of S3 buckets"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Key factors are compliance and data residency, proximity (latency) to users, service availability in the Region, and pricing."
+  },
+  {
+    "id": "clf-technology-002",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "What is an AWS Availability Zone?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "One or more discrete data centers with redundant power, networking, and connectivity within a Region"
+      },
+      {
+        "id": "b",
+        "text": "A single server rack"
+      },
+      {
+        "id": "c",
+        "text": "A content cache location for Amazon CloudFront"
+      },
+      {
+        "id": "d",
+        "text": "A separate AWS account"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Each Region has multiple Availability Zones. They are physically separated, and they're connected with low-latency networking."
+  },
+  {
+    "id": "clf-technology-003",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company wants to deliver videos and images to users around the world with low latency by caching content close to them. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon CloudFront"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Route 53"
+      },
+      {
+        "id": "c",
+        "text": "AWS Direct Connect"
+      },
+      {
+        "id": "d",
+        "text": "Amazon VPC"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "CloudFront is a content delivery network. It caches content at edge locations around the world."
+  },
+  {
+    "id": "clf-technology-004",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company runs batch jobs that can be interrupted and restarted at any time. It wants the lowest possible EC2 cost. Which purchasing option should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Spot Instances"
+      },
+      {
+        "id": "b",
+        "text": "On-Demand Instances"
+      },
+      {
+        "id": "c",
+        "text": "Dedicated Hosts"
+      },
+      {
+        "id": "d",
+        "text": "Reserved Instances with no usage"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Spot Instances use spare EC2 capacity at large discounts, but AWS can reclaim them at short notice. They suit flexible, fault-tolerant workloads."
+  },
+  {
+    "id": "clf-technology-005",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company runs an application on EC2 24 hours a day, every day, and expects to keep doing so for three years. Which purchasing option offers the largest savings?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Reserved Instances or Savings Plans with a 3-year commitment"
+      },
+      {
+        "id": "b",
+        "text": "On-Demand Instances"
+      },
+      {
+        "id": "c",
+        "text": "Spot Instances"
+      },
+      {
+        "id": "d",
+        "text": "Dedicated Hosts with no commitment"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "For steady, predictable usage, a 1-year or 3-year commitment through Reserved Instances or Savings Plans gives a significant discount compared to On-Demand. Longer terms save more."
+  },
+  {
+    "id": "clf-technology-006",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company wants to run code in response to events, such as a file upload to Amazon S3, without provisioning or managing servers. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Lambda"
+      },
+      {
+        "id": "b",
+        "text": "Amazon EC2"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Lightsail"
+      },
+      {
+        "id": "d",
+        "text": "AWS Outposts"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Lambda runs code in response to events, scales automatically, and charges only for the compute time used."
+  },
+  {
+    "id": "clf-technology-007",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A team wants to run containers without managing the underlying EC2 instances. Which option should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Fargate with Amazon ECS or Amazon EKS"
+      },
+      {
+        "id": "b",
+        "text": "Amazon EC2 with Docker installed manually"
+      },
+      {
+        "id": "c",
+        "text": "AWS Snowball Edge"
+      },
+      {
+        "id": "d",
+        "text": "Amazon EBS"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Fargate is a serverless compute engine for containers. AWS manages the servers, and you pay for the vCPU and memory your containers use."
+  },
+  {
+    "id": "clf-technology-008",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "Which service automatically adds or removes EC2 instances based on demand, and replaces unhealthy instances?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon EC2 Auto Scaling"
+      },
+      {
+        "id": "b",
+        "text": "Elastic Load Balancing"
+      },
+      {
+        "id": "c",
+        "text": "Amazon CloudFront"
+      },
+      {
+        "id": "d",
+        "text": "AWS Config"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "EC2 Auto Scaling keeps the right number of instances running based on scaling policies and health checks."
+  },
+  {
+    "id": "clf-technology-009",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "Which service distributes incoming application traffic across multiple targets, such as EC2 instances in several Availability Zones?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Elastic Load Balancing"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Route 53 Resolver"
+      },
+      {
+        "id": "c",
+        "text": "AWS Direct Connect"
+      },
+      {
+        "id": "d",
+        "text": "Amazon SQS"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Elastic Load Balancing spreads traffic across healthy targets, which improves availability and fault tolerance."
+  },
+  {
+    "id": "clf-technology-010",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company must keep records for 7 years. They are almost never accessed, and a retrieval time of up to 12 hours is acceptable. Which storage class costs the least?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon S3 Glacier Deep Archive"
+      },
+      {
+        "id": "b",
+        "text": "Amazon S3 Standard"
+      },
+      {
+        "id": "c",
+        "text": "Amazon S3 Standard-Infrequent Access"
+      },
+      {
+        "id": "d",
+        "text": "Amazon S3 Express One Zone"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "S3 Glacier Deep Archive is the lowest-cost S3 storage class, designed for long-term retention. Standard retrievals complete within 12 hours."
+  },
+  {
+    "id": "clf-technology-011",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "Several Linux EC2 instances need to read and write the same files at the same time. Which storage service fits best?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Elastic File System (Amazon EFS)"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Elastic Block Store (Amazon EBS)"
+      },
+      {
+        "id": "c",
+        "text": "EC2 instance store"
+      },
+      {
+        "id": "d",
+        "text": "Amazon S3 Glacier Flexible Retrieval"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Amazon EFS is a shared, elastic file system that many instances can mount at once. An EBS volume is block storage that is usually attached to a single instance."
+  },
+  {
+    "id": "clf-technology-012",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A mobile app needs a serverless NoSQL key-value database that returns results in single-digit milliseconds at any scale. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon DynamoDB"
+      },
+      {
+        "id": "b",
+        "text": "Amazon RDS for MySQL"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Redshift"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Neptune"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "DynamoDB is a fully managed, serverless NoSQL database with consistent single-digit-millisecond performance."
+  },
+  {
+    "id": "clf-technology-013",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company needs a relational database, and it wants AWS to handle hardware, patching, and backups. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon RDS"
+      },
+      {
+        "id": "b",
+        "text": "Amazon DynamoDB"
+      },
+      {
+        "id": "c",
+        "text": "Amazon ElastiCache"
+      },
+      {
+        "id": "d",
+        "text": "A database installed on Amazon EC2"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Amazon RDS is a managed relational database service that supports engines such as MySQL, PostgreSQL, and Amazon Aurora."
+  },
+  {
+    "id": "clf-technology-014",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company wants to run complex analytical SQL queries on petabytes of structured data for business intelligence reports. Which service fits best?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Redshift"
+      },
+      {
+        "id": "b",
+        "text": "Amazon DynamoDB"
+      },
+      {
+        "id": "c",
+        "text": "Amazon ElastiCache"
+      },
+      {
+        "id": "d",
+        "text": "Amazon SQS"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Amazon Redshift is a fully managed cloud data warehouse built for analytics at large scale."
+  },
+  {
+    "id": "clf-technology-015",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "What must a subnet have to be a public subnet in an Amazon VPC?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "A route to an internet gateway in its route table"
+      },
+      {
+        "id": "b",
+        "text": "A NAT gateway inside it"
+      },
+      {
+        "id": "c",
+        "text": "AWS Direct Connect"
+      },
+      {
+        "id": "d",
+        "text": "More than 100 IP addresses"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "A subnet is public when its route table sends internet-bound traffic to an internet gateway."
+  },
+  {
+    "id": "clf-technology-016",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "Which AWS service provides DNS, including domain registration and routing users to applications?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Route 53"
+      },
+      {
+        "id": "b",
+        "text": "Amazon CloudFront"
+      },
+      {
+        "id": "c",
+        "text": "AWS Global Accelerator"
+      },
+      {
+        "id": "d",
+        "text": "Elastic Load Balancing"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Route 53 is a highly available DNS service. It offers domain registration, DNS routing, and health checks."
+  },
+  {
+    "id": "clf-technology-017",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company needs a dedicated, private network connection from its data center to AWS that doesn't use the public internet. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Direct Connect"
+      },
+      {
+        "id": "b",
+        "text": "AWS Site-to-Site VPN"
+      },
+      {
+        "id": "c",
+        "text": "An internet gateway"
+      },
+      {
+        "id": "d",
+        "text": "Amazon CloudFront"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Direct Connect provides a dedicated private connection to AWS. Site-to-Site VPN creates an encrypted tunnel over the public internet."
+  },
+  {
+    "id": "clf-technology-018",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "An application must send notifications to many subscribers at once by email, SMS, and HTTP endpoints. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Simple Notification Service (Amazon SNS)"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Simple Queue Service (Amazon SQS)"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Kinesis Data Streams"
+      },
+      {
+        "id": "d",
+        "text": "AWS Step Functions"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Amazon SNS is a publish/subscribe service that pushes messages to many subscribers. Amazon SQS is a queue that consumers poll for messages."
+  },
+  {
+    "id": "clf-technology-019",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company wants to create its AWS infrastructure from templates so that every environment is built the same way and changes are tracked. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS CloudFormation"
+      },
+      {
+        "id": "b",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "c",
+        "text": "Amazon CloudWatch"
+      },
+      {
+        "id": "d",
+        "text": "AWS Artifact"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "CloudFormation provisions resources from templates (infrastructure as code), which makes deployments repeatable and version controlled."
+  },
+  {
+    "id": "clf-technology-020",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A company wants to collect metrics from its AWS resources and receive an alarm when CPU utilization stays above 80%. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon CloudWatch"
+      },
+      {
+        "id": "b",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "c",
+        "text": "AWS Config"
+      },
+      {
+        "id": "d",
+        "text": "AWS Artifact"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "CloudWatch collects metrics and logs, and its alarms can send notifications or take actions when a threshold is crossed."
+  },
+  {
+    "id": "clf-technology-021",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "An analyst wants to run SQL queries directly on log files stored in Amazon S3, without loading them into a database or managing servers. Which service should they use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Amazon Athena"
+      },
+      {
+        "id": "b",
+        "text": "Amazon RDS"
+      },
+      {
+        "id": "c",
+        "text": "Amazon EMR on EC2 with a self-managed cluster"
+      },
+      {
+        "id": "d",
+        "text": "Amazon DynamoDB"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Athena is a serverless query service that runs SQL on data in S3. You pay for the data each query scans."
+  },
+  {
+    "id": "clf-technology-022",
+    "examCode": "CLF-C02",
+    "domainId": "technology",
+    "question": "A developer wants to automate the management of AWS resources with scripts that run from a terminal. Which tool should they use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "The AWS Command Line Interface (AWS CLI)"
+      },
+      {
+        "id": "b",
+        "text": "The AWS Management Console"
+      },
+      {
+        "id": "c",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "d",
+        "text": "AWS Pricing Calculator"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "The AWS CLI lets you control AWS services with commands and scripts. The AWS SDKs provide the same programmatic access from code."
+  },
+  {
+    "id": "clf-billing-001",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A company wants to estimate the monthly cost of a new architecture before deploying anything. Which tool should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "b",
+        "text": "AWS Cost Explorer"
+      },
+      {
+        "id": "c",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "d",
+        "text": "AWS Cost and Usage Report"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS Pricing Calculator estimates costs for planned workloads. Cost Explorer analyzes costs you've already incurred."
+  },
+  {
+    "id": "clf-billing-002",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A company wants to receive an alert when its forecasted monthly AWS spending is likely to go over $5,000. Which service should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "b",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "c",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Inspector"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "AWS Budgets tracks cost and usage against amounts you set, and it sends alerts based on actual or forecasted values."
+  },
+  {
+    "id": "clf-billing-003",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A finance team wants to view past AWS spending and trends by service over the last 12 months. Which tool should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "AWS Cost Explorer"
+      },
+      {
+        "id": "b",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "c",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "d",
+        "text": "AWS Health Dashboard"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Cost Explorer visualizes historical costs and usage and can forecast future spending."
+  },
+  {
+    "id": "clf-billing-004",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "Which AWS Support plan includes a designated Technical Account Manager (TAM)?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Enterprise Support"
+      },
+      {
+        "id": "b",
+        "text": "Business Support"
+      },
+      {
+        "id": "c",
+        "text": "Developer Support"
+      },
+      {
+        "id": "d",
+        "text": "Basic Support"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Enterprise Support includes a designated TAM. Enterprise On-Ramp provides access to a pool of TAMs instead."
+  },
+  {
+    "id": "clf-billing-005",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A company has several AWS accounts. It wants one bill and to combine usage across the accounts to reach volume pricing discounts. What should it use?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Consolidated billing in AWS Organizations"
+      },
+      {
+        "id": "b",
+        "text": "Separate credit cards for each account"
+      },
+      {
+        "id": "c",
+        "text": "AWS Cost and Usage Report only"
+      },
+      {
+        "id": "d",
+        "text": "Cost allocation tags"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Consolidated billing combines usage across all accounts in an organization, which can unlock volume discounts, and provides a single bill."
+  },
+  {
+    "id": "clf-billing-006",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "Which type of data transfer is generally free of charge?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Data transferred in to AWS from the internet"
+      },
+      {
+        "id": "b",
+        "text": "Data transferred out from AWS to the internet"
+      },
+      {
+        "id": "c",
+        "text": "Data transferred between AWS Regions"
+      },
+      {
+        "id": "d",
+        "text": "Data transferred out through a NAT gateway"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Inbound data transfer from the internet to AWS is generally free. Outbound transfer to the internet and transfer between Regions are charged."
+  },
+  {
+    "id": "clf-billing-007",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A company wants to see its AWS costs broken down by project and department. What should it do?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Apply cost allocation tags to resources and activate them in the Billing console"
+      },
+      {
+        "id": "b",
+        "text": "Create a new AWS Region for each project"
+      },
+      {
+        "id": "c",
+        "text": "Use a different IAM password for each project"
+      },
+      {
+        "id": "d",
+        "text": "Turn on AWS Shield Advanced"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "After you activate cost allocation tags, cost reports and Cost Explorer can group and filter costs by those tags."
+  },
+  {
+    "id": "clf-billing-008",
+    "examCode": "CLF-C02",
+    "domainId": "billing",
+    "question": "A company wants a discount for committing to a consistent amount of compute usage, in dollars per hour, for 1 or 3 years. The discount must apply across Amazon EC2, AWS Fargate, and AWS Lambda. Which option should it choose?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Compute Savings Plans"
+      },
+      {
+        "id": "b",
+        "text": "EC2 Instance Savings Plans"
+      },
+      {
+        "id": "c",
+        "text": "Spot Instances"
+      },
+      {
+        "id": "d",
+        "text": "Dedicated Hosts"
+      }
+    ],
+    "answer": [
+      "a"
+    ],
+    "explanation": "Compute Savings Plans apply to EC2, Fargate, and Lambda usage, whatever the instance family or Region. EC2 Instance Savings Plans apply only to one instance family in one Region."
+  }
+]
