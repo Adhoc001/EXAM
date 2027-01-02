@@ -39,7 +39,7 @@ export async function startPractice(root, exam, params) {
     root.innerHTML = shell(
       exam,
       titleFor(mode, domain),
-      `<p class="empty">There are no ${domain ? `“${domain.short}”` : exam.code} questions in the bank yet. Add some to src/data/questions.json, then start again.</p>
+      `<p class="empty">There are no ${domain ? `“${domain.short}”` : exam.code} questions in the bank yet. Add some to src/data/${exam.questionsFile}, then start again.</p>
        <a class="btn btn-secondary" href="#/">Back to dashboard</a>`,
     );
     return;

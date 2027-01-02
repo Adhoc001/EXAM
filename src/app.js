@@ -1,4 +1,4 @@
-import { EXAM } from "./data/exams.js";
+import { EXAMS } from "./data/exams.js";
 import * as store from "./lib/store.js";
 import { getQuestions } from "./lib/questions.js";
 import { startPractice, stopPractice, DRILL_SIZE } from "./practice.js";
@@ -8,14 +8,32 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 
 window.addEventListener("hashchange", render);
 
+// The exam comes from ?exam= in the link, else the last one you picked, else the first.
+const EXAM_KEY = "drillbook.exam";
+
+function currentExam(params) {
+  const find = (code) => EXAMS.find((e) => e.code === code);
+  let saved = null;
+  try {
+    saved = localStorage.getItem(EXAM_KEY);
+  } catch {}
+  const exam = find(params.get("exam")) ?? find(saved) ?? EXAMS[0];
+  try {
+    localStorage.setItem(EXAM_KEY, exam.code);
+  } catch {}
+  return exam;
+}
+
 function render() {
   const [path, query] = location.hash.slice(1).split("?");
+  const params = new URLSearchParams(query);
+  const exam = currentExam(params);
   stopPractice();
   if (path === "/practice") {
-    startPractice(app, EXAM, new URLSearchParams(query));
+    startPractice(app, exam, params);
   } else {
-    app.innerHTML = dashboard(EXAM);
-    bindDashboard(EXAM);
+    app.innerHTML = dashboard(exam);
+    bindDashboard(exam);
   }
   window.scrollTo(0, 0);
 }
@@ -38,7 +56,11 @@ function dashboard(exam) {
   <div class="dash">
   <header class="topbar">
     <a class="wordmark" href="#/">Drillbook</a>
-    <span class="chip mono">${exam.code}</span>
+    <nav class="tabs" aria-label="Exam">
+      ${EXAMS.map(
+        (e) => `<a class="tab mono" href="#/?exam=${e.code}"${e.code === exam.code ? ' aria-current="page"' : ""}>${e.code}</a>`,
+      ).join("")}
+    </nav>
   </header>
 
   <main class="page">
@@ -46,8 +68,8 @@ function dashboard(exam) {
       <h1 id="exam-title">${exam.name}</h1>
       <p class="spec mono">${exam.questions} questions · ${exam.minutes} min · pass ${exam.passScore}/1000</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#/practice?mode=drill">Start a ${DRILL_SIZE}-question drill</a>
-        <a class="btn btn-secondary" href="#/practice?mode=mock">Take a mock exam</a>
+        <a class="btn btn-primary" href="#/practice?mode=drill&exam=${exam.code}">Start a ${DRILL_SIZE}-question drill</a>
+        <a class="btn btn-secondary" href="#/practice?mode=mock&exam=${exam.code}">Take a mock exam</a>
       </div>
     </section>
 
@@ -80,7 +102,7 @@ function dashboard(exam) {
             const detail = measured ? `${pct(d.accuracy)} correct, ${d.correct} of ${d.total}` : "not practiced yet";
             return `
             <li>
-              <a class="domain" href="#/practice?mode=domain&domain=${d.id}"
+              <a class="domain" href="#/practice?mode=domain&domain=${d.id}&exam=${exam.code}"
                  aria-label="${d.name}, ${d.weight}% of the exam, ${detail}. Drill this domain.">
                 ${ring(d.accuracy, { target: passRatio })}
                 <span class="name">${d.short}</span>
@@ -237,7 +259,7 @@ function bindDashboard(exam) {
     (list) => {
       if (!bank.isConnected) return;
       bank.textContent = list.length;
-      note.textContent = list.length ? "questions ready" : "empty — add to questions.json";
+      note.textContent = list.length ? "questions ready" : `empty — add to ${exam.questionsFile}`;
     },
     (err) => {
       if (!bank.isConnected) return;

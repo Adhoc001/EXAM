@@ -1,9 +1,11 @@
-// Domain weights follow the AWS exam guide for SOA-C03.
+// Exam details and domain weights, from the AWS exam guides.
 // Re-check them against aws.amazon.com/certification before relying on them.
+// `questionsFile` is the question bank for that exam, in src/data/.
 
-export const EXAM = {
+const SOA = {
   code: "SOA-C03",
   name: "CloudOps Engineer – Associate",
+  questionsFile: "questions.json",
   questions: 65,
   minutes: 130,
   passScore: 720,
@@ -15,3 +17,22 @@ export const EXAM = {
     { id: "networking", name: "Networking and content delivery", short: "Networking", weight: 18 },
   ],
 };
+
+const AIF = {
+  code: "AIF-C01",
+  name: "AI Practitioner",
+  questionsFile: "questions-aif-c01.json",
+  questions: 65,
+  minutes: 90,
+  passScore: 700,
+  domains: [
+    { id: "ai-ml", name: "Fundamentals of AI and ML", short: "AI and ML fundamentals", weight: 20 },
+    { id: "genai", name: "Fundamentals of generative AI", short: "Generative AI", weight: 24 },
+    { id: "fm-apps", name: "Applications of foundation models", short: "Foundation models", weight: 28 },
+    { id: "responsible-ai", name: "Guidelines for responsible AI", short: "Responsible AI", weight: 14 },
+    { id: "security-gov", name: "Security, compliance, and governance for AI solutions", short: "Security and governance", weight: 14 },
+  ],
+};
+
+/** In tab order. The first one is the default. */
+export const EXAMS = [SOA, AIF];

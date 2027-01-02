@@ -1087,21 +1087,40 @@ body:has(> #app > .dash) {
   padding-top: 1.75rem;
 }
 
-.dash .wordmark,
-.dash .chip {
+.dash .wordmark {
   padding: 0.7rem 1.1rem;
   border-radius: 999px;
-}
-
-.dash .wordmark {
   box-shadow: var(--neu-raise-sm);
 }
 
-.dash .chip {
+/* exam switch: recessed track, the current exam sits raised in it */
+
+.dash .tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
   box-shadow: var(--neu-inset-sm);
-  color: var(--accent);
+}
+
+.dash .tab {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: box-shadow 0.15s, color 0.15s;
+}
+
+.dash .tab:hover {
+  color: var(--ink);
+}
+
+.dash .tab[aria-current="page"] {
+  background: var(--neu-bg);
+  color: var(--accent);
+  box-shadow: var(--neu-raise-sm);
 }
 
 .dash .small {
