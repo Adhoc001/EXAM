@@ -1155,9 +1155,13 @@ body:has(> #app > .dash) {
   padding: 1.5rem 0 0.5rem;
 }
 
+/* exam title stays on one line: shrinks with the screen, ellipsis as a last resort */
 .dash h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  max-width: 22ch;
+  max-width: none;
+  font-size: min(2.5rem, 5.5vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dash .actions {
