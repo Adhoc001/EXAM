@@ -1364,6 +1364,27 @@ body:has(> #app > .dash) {
   font-variant-numeric: tabular-nums;
 }
 
+.dash .stat-value small {
+  font-size: 0.55em;
+}
+
+/* highest score: green once a mock passes, red until then (the note says which, too) */
+.dash .stat.is-pass .stat-value {
+  color: #25703f;
+}
+
+.dash .stat.is-fail .stat-value {
+  color: #b3261e;
+}
+
+.dash .stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: -0.5rem;
+}
+
 .dash .stat-note {
   font-size: 0.75rem;
   overflow-wrap: anywhere;

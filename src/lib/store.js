@@ -45,3 +45,21 @@ export const sessionTotals = (s) =>
     (acc, r) => ({ correct: acc.correct + r.correct, total: acc.total + r.total }),
     { correct: 0, total: 0 },
   );
+
+// Stats reset: the top-of-dashboard mock stats only count sessions after this moment.
+// Sessions themselves are kept, so the domain donuts, trend and recent sessions are unaffected.
+const RESET_KEY = "drillbook.statsReset.v1";
+
+const readResets = () => {
+  try {
+    return JSON.parse(localStorage.getItem(RESET_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+};
+
+/** ISO time of the last stats reset for this exam, or null if never reset. */
+export const getStatsReset = (code) => readResets()[code] ?? null;
+
+export const resetStats = (code) =>
+  localStorage.setItem(RESET_KEY, JSON.stringify({ ...readResets(), [code]: new Date().toISOString() }));

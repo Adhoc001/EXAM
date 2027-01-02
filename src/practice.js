@@ -72,7 +72,7 @@ const titleFor = (mode, domain) =>
 function shell(exam, title, body, extra = "") {
   return `
   <header class="topbar">
-    <a class="wordmark" href="#/">MasterRori</a>
+    <a class="wordmark" href="#/">Rori</a>
     <p class="session-title"><span class="mono">${exam.code}</span> · ${title}</p>
     <div class="session-tools">${extra}</div>
   </header>

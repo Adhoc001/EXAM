@@ -45,19 +45,27 @@ function dashboard(exam) {
   // Same estimate the mock exam report uses: scaled = 100 + 900 × accuracy.
   const scaled = (x) => Math.round(100 + 900 * x);
   const passRatio = (exam.passScore - 100) / 900;
-  const mocks = sessions.filter((s) => s.mode === "mock").map(store.sessionTotals).filter((t) => t.total);
+  // After a stats reset, the top section only counts sessions from that moment on.
+  const resetAt = store.getStatsReset(exam.code);
+  const recent = resetAt ? sessions.filter((s) => s.startedAt >= resetAt) : sessions;
+  const mocks = recent.filter((s) => s.mode === "mock").map(store.sessionTotals).filter((t) => t.total);
   const mockAll = mocks.reduce((a, t) => ({ correct: a.correct + t.correct, total: a.total + t.total }), {
     correct: 0,
     total: 0,
   });
   const mockAcc = mockAll.total ? mockAll.correct / mockAll.total : null;
-  const best = mocks.length ? Math.max(...mocks.map((t) => scaled(t.correct / t.total))) : null;
-  const skipped = missedDays(sessions);
+  // Highest single mock, as a percent. It only changes when a later mock beats it.
+  const best = mocks.length ? Math.max(...mocks.map((t) => t.correct / t.total)) : null;
+  const bestPassed = best !== null && scaled(best) >= exam.passScore;
+  const skipped = missedDays(recent, resetAt);
+  const since = resetAt
+    ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(resetAt))
+    : null;
 
   return `
   <div class="dash">
   <header class="topbar">
-    <a class="wordmark" href="#/">MasterRori</a>
+    <a class="wordmark" href="#/">Rori</a>
     <nav class="tabs" aria-label="Exam">
       ${EXAMS.map(
         (e) => `<a class="tab mono" href="#/?exam=${e.code}"${e.code === exam.code ? ' aria-current="page"' : ""}>${e.code}</a>`,
@@ -75,6 +83,10 @@ function dashboard(exam) {
       </div>
     </section>
 
+    <div class="stats-bar">
+      <p class="muted small">Mock exam stats${since ? ` · since ${since}` : " · all time"}</p>
+      <button class="link" id="reset-stats">Reset stats</button>
+    </div>
     <section class="overview" aria-label="Mock exam stats">
       <div class="card hero-card">
         ${ring(mockAcc, { size: "lg", target: passRatio, label: "Mock exam accuracy" })}
@@ -91,8 +103,15 @@ function dashboard(exam) {
       </div>
       <dl class="stats">
         ${stat("Mock exams taken", mocks.length, mocks.length ? `${mockAll.total} questions answered` : "none yet")}
-        ${stat("Best score", best ?? "—", best === null ? `of 1000 · pass ${exam.passScore}` : `of 1000 · ${best >= exam.passScore ? "passed" : "below"} ${exam.passScore} pass mark`)}
-        ${stat("Days skipped", skipped?.missed ?? "—", !skipped ? "no practice yet" : skipped.days ? `of the last ${plural(skipped.days, "day")}` : "started today")}
+        ${stat(
+          "Highest score",
+          best === null ? "—" : `${Math.round(best * 100)}<small>%</small>`,
+          best === null
+            ? `pass ≈ ${pct(passRatio)}`
+            : `${bestPassed ? "Passed" : "Not passed yet"} · pass ≈ ${pct(passRatio)}`,
+          best === null ? "" : bestPassed ? "is-pass" : "is-fail",
+        )}
+        ${stat("Days skipped", skipped?.missed ?? "—", !skipped ? "no practice yet" : skipped.days ? `of the last ${plural(skipped.days, "day")}` : resetAt ? "reset today" : "started today")}
         ${stat("Question bank", `<span id="bank">…</span>`, `<span id="bank-note">checking</span>`)}
       </dl>
     </section>
@@ -148,14 +167,15 @@ function dashboard(exam) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /**
- * Days with no practice at all (any mode) for this exam, counted from the day of your
- * first session through yesterday. Today isn't counted, since it isn't over yet.
+ * Days with no practice at all (any mode) for this exam, counted from the start day
+ * (the reset day if stats were reset, otherwise the day of your first session) through
+ * yesterday. Today isn't counted, since it isn't over yet.
  */
-function missedDays(sessions) {
-  if (!sessions.length) return null;
+function missedDays(sessions, startAt = null) {
+  if (!startAt && !sessions.length) return null;
   const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
   const practised = new Set(sessions.map((s) => dayKey(new Date(s.startedAt))));
-  const first = new Date(Math.min(...sessions.map((s) => Date.parse(s.startedAt))));
+  const first = startAt ? new Date(startAt) : new Date(Math.min(...sessions.map((s) => Date.parse(s.startedAt))));
   const day = new Date(first.getFullYear(), first.getMonth(), first.getDate());
   const today = new Date();
   const todayKey = dayKey(today);
@@ -198,9 +218,9 @@ function ring(ratio, { size = "md", target = null, label = "" } = {}) {
   </div>`;
 }
 
-function stat(label, value, note) {
+function stat(label, value, note, tone = "") {
   return `
-  <div class="card stat">
+  <div class="card stat ${tone}">
     <dt class="card-label">${label}</dt>
     <dd class="stat-value mono">${value}</dd>
     <dd class="stat-note muted">${note}</dd>
@@ -277,6 +297,17 @@ function sessionList(exam, sessions) {
 }
 
 function bindDashboard(exam) {
+  document.getElementById("reset-stats")?.addEventListener("click", () => {
+    if (
+      confirm(
+        `Reset the ${exam.code} mock stats? Mock accuracy, mock exams taken, highest score and days skipped start from zero today. Domain accuracy, the trend chart and recent sessions are not affected.`,
+      )
+    ) {
+      store.resetStats(exam.code);
+      render();
+    }
+  });
+
   document.getElementById("clear-data")?.addEventListener("click", () => {
     if (confirm("Delete your practice history from this browser?")) {
       store.clearSessions(exam.code);

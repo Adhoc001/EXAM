@@ -1,4 +1,4 @@
-# MasterRori
+# Rori
 
 Personal practice app for three AWS exams: CloudOps Engineer – Associate (SOA-C03), AI Practitioner (AIF-C01), and Cloud Practitioner (CLF-C02). It has multiple-choice drills, timed mock exams, and progress by exam domain. Switch exams with the tabs at the top of the dashboard. Each exam has its own question file and its own practice history.
 
@@ -16,6 +16,7 @@ Then open http://localhost:5173. Opening `index.html` directly from the file sys
 
 - **Drill**: 20 questions. You see the answer and explanation after each one.
 - **Domain drill**: click a domain block on the dashboard to practise only that domain.
+- **Reset stats**: on the dashboard, resets the mock exam stats at the top (mock accuracy, mock exams taken, highest score, days skipped) for the current exam only, starting from that day. Domain accuracy, the trend chart and recent sessions keep your full history. "Clear history" (under Recent sessions) is different: it permanently deletes that exam's sessions.
 - **Mock exam**: built to feel like exam day. It has a title bar with a countdown, "Question X of N", **Flag for Review**, Previous / Next, and a **Review Screen** (Review All / Incomplete / Flagged, End Review). You get no feedback until you end the exam. Then you see an estimated scaled score (100–1000, pass 720), "Meets Competencies" / "Needs Improvement" per section, and a full answer review. The timer uses the real exam length (130 minutes for SOA-C03, 90 for AIF-C01 and CLF-C02) and is scaled down if the bank has fewer questions than the real exam.
 
 ## Publish on GitHub Pages
