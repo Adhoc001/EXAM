@@ -57,7 +57,7 @@ function dashboard(exam) {
   return `
   <div class="dash">
   <header class="topbar">
-    <a class="wordmark" href="#/">Drillbook</a>
+    <a class="wordmark" href="#/">MasterRori</a>
     <nav class="tabs" aria-label="Exam">
       ${EXAMS.map(
         (e) => `<a class="tab mono" href="#/?exam=${e.code}"${e.code === exam.code ? ' aria-current="page"' : ""}>${e.code}</a>`,
